@@ -1,6 +1,7 @@
 import { FaEnvelope, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 
 export const navItems = [
+  { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
@@ -22,33 +23,57 @@ export const heroStats = [
 export const skillGroups = [
   {
     title: 'Frontend Core',
-    items: ['React', 'Vite', 'Tailwind CSS', 'clsx'],
+    description: 'The stack that powers fast UI delivery and maintainable design systems.',
+    items: [
+      { name: 'React', level: 90 },
+      { name: 'Vite', level: 88 },
+      { name: 'Tailwind CSS', level: 86 },
+      { name: 'JavaScript', level: 84 },
+    ],
   },
   {
     title: 'Motion Stack',
-    items: ['Framer Motion', 'GSAP', 'ScrollTrigger', 'Lenis'],
+    description: 'Lightweight interactions for reveal patterns, transitions, and scroll rhythm.',
+    items: [
+      { name: 'Framer Motion', level: 82 },
+      { name: 'GSAP', level: 78 },
+      { name: 'ScrollTrigger', level: 74 },
+      { name: 'Lenis', level: 76 },
+    ],
   },
   {
     title: '3D Stack',
-    items: ['Three.js', 'React Three Fiber', '@react-three/drei'],
+    description: 'Ready for the next phase where immersive visuals and 3D scenes are introduced.',
+    items: [
+      { name: 'Three.js', level: 68 },
+      { name: 'React Three Fiber', level: 65 },
+      { name: '@react-three/drei', level: 62 },
+      { name: 'Shader Basics', level: 55 },
+    ],
   },
 ]
 
 export const projectPlaceholders = [
   {
-    title: 'Featured Case Study',
+    title: 'Neon Commerce UI',
     description:
-      'A large project spotlight block reserved for your most polished work.',
+      'A polished storefront concept with modular sections, smooth transitions, and adaptable theming.',
+    tags: ['React', 'Tailwind', 'Framer Motion'],
+    cta: '#',
   },
   {
-    title: 'Interactive Experiment',
+    title: 'Creative Studio Landing',
     description:
-      'A motion-heavy piece where we can later layer GSAP and scroll choreography.',
+      'A conversion-focused marketing page that blends storytelling blocks with confident typography.',
+    tags: ['Vite', 'GSAP', 'Lenis'],
+    cta: '#',
   },
   {
-    title: '3D Playground',
+    title: 'Future 3D Showcase',
     description:
-      'A future home for React Three Fiber scenes, shaders, or immersive storytelling.',
+      'A reserved slot for upcoming 3D experiments, interactive canvases, and shader-driven visuals.',
+    tags: ['Three.js', 'R3F', 'drei'],
+    cta: '#',
   },
 ]
 

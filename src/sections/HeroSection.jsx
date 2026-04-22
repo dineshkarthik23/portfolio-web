@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Layers3, Orbit, Sparkles } from 'lucide-react'
 import { FiArrowUpRight } from 'react-icons/fi'
 
+import Button from '@/components/Button'
+import Card from '@/components/Card'
 import { fadeInUp, staggerContainer } from '@/utils/animations'
 import { heroHighlights, heroStats } from '@/utils/siteConfig'
 
@@ -31,7 +33,7 @@ export default function HeroSection() {
             <p className="text-sm uppercase tracking-[0.28em] text-muted-foreground">
               Creative frontend base
             </p>
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               A clean portfolio scaffold with room for motion, neon accents,
               and future 3D scenes.
             </h1>
@@ -43,20 +45,14 @@ export default function HeroSection() {
           </MotionDiv>
 
           <MotionDiv variants={fadeInUp} className="flex flex-col gap-4 sm:flex-row">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:translate-y-[-1px]"
-            >
+            <Button as="a" href="#projects">
               View project slots
               <ArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/70 px-6 py-3 text-sm font-medium text-foreground transition hover:border-accent/40 hover:text-accent"
-            >
+            </Button>
+            <Button as="a" href="#contact" variant="outline">
               Contact section
               <FiArrowUpRight size={16} />
-            </a>
+            </Button>
           </MotionDiv>
 
           <MotionDiv
@@ -74,12 +70,9 @@ export default function HeroSection() {
           </MotionDiv>
         </div>
 
-        <MotionDiv
-          variants={fadeInUp}
-          className="grid gap-4 rounded-[1.75rem] border border-border/70 bg-background/70 p-5"
-        >
+        <MotionDiv variants={fadeInUp} className="grid gap-4 rounded-[1.75rem] border border-border/70 bg-background/70 p-5">
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="rounded-[1.5rem] border border-neon-cyan/30 bg-neon-cyan/10 p-4">
+            <Card className="rounded-[1.5rem] border-neon-cyan/30 bg-neon-cyan/10 p-4">
               <Layers3 className="mb-6 text-neon-cyan" size={24} />
               <h3 className="text-lg font-semibold text-foreground">
                 Layout First
@@ -88,9 +81,9 @@ export default function HeroSection() {
                 Section shells, spacing rules, and reusable UI blocks are in
                 place for fast iteration.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-[1.5rem] border border-neon-pink/30 bg-neon-pink/10 p-4">
+            <Card className="rounded-[1.5rem] border-neon-pink/30 bg-neon-pink/10 p-4">
               <Sparkles className="mb-6 text-neon-pink" size={24} />
               <h3 className="text-lg font-semibold text-foreground">
                 Motion Ready
@@ -99,9 +92,9 @@ export default function HeroSection() {
                 Framer Motion is already in the section flow and GSAP plugins
                 are registered for later scenes.
               </p>
-            </div>
+            </Card>
 
-            <div className="rounded-[1.5rem] border border-neon-lime/40 bg-neon-lime/10 p-4">
+            <Card className="rounded-[1.5rem] border-neon-lime/40 bg-neon-lime/10 p-4">
               <Orbit className="mb-6 text-neon-lime" size={24} />
               <h3 className="text-lg font-semibold text-foreground">
                 3D Ready
@@ -110,7 +103,7 @@ export default function HeroSection() {
                 Three.js dependencies are installed now, while the actual 3D
                 content can stay scoped for later.
               </p>
-            </div>
+            </Card>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">

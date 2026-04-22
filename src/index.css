@@ -47,6 +47,10 @@
     min-height: 100vh;
     font-feature-settings: 'liga' 1, 'calt' 1;
     text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 12% 8%, hsl(var(--neon-cyan) / 0.14), transparent 28%),
+      radial-gradient(circle at 85% 14%, hsl(var(--neon-pink) / 0.1), transparent 24%),
+      radial-gradient(circle at 55% 95%, hsl(var(--neon-lime) / 0.08), transparent 30%);
   }
 
   a {
@@ -66,6 +70,18 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .glass-panel {
+    background: hsl(var(--panel) / 0.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--border) / 0.7);
+  }
+
+  .neon-ring {
+    box-shadow:
+      0 0 0 1px hsl(var(--border) / 0.5),
+      0 8px 30px hsl(var(--neon-cyan) / 0.22);
   }
 }
 
