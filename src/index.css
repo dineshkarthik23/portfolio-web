@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 100% 98%;
+    --foreground: 222 47% 11%;
+    --muted: 35 60% 95%;
+    --muted-foreground: 220 14% 38%;
+    --border: 220 20% 88%;
+    --panel: 0 0% 100%;
+    --accent: 190 95% 42%;
+    --accent-foreground: 210 40% 98%;
+    --neon-cyan: 188 94% 56%;
+    --neon-pink: 333 88% 65%;
+    --neon-lime: 83 82% 62%;
+  }
+
+  .dark {
+    --background: 224 37% 8%;
+    --foreground: 210 40% 96%;
+    --muted: 224 31% 12%;
+    --muted-foreground: 215 20% 72%;
+    --border: 224 22% 20%;
+    --panel: 224 32% 10%;
+    --accent: 188 94% 56%;
+    --accent-foreground: 222 47% 11%;
+    --neon-cyan: 188 94% 56%;
+    --neon-pink: 333 88% 65%;
+    --neon-lime: 83 82% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    margin: 0;
+    min-height: 100vh;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
