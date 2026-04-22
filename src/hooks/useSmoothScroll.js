@@ -15,9 +15,7 @@ export function useSmoothScroll() {
     if (prefersReducedMotion) {
       return undefined
     }
-
-    // Keep the initial setup intentionally light so future scroll work can
-    // layer in section snapping, ScrollTrigger scenes, or custom timing.
+    
     const lenis = new Lenis({
       duration: 1.1,
       smoothWheel: true,
