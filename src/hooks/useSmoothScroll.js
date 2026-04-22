@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import { setLenisInstance } from '@/utils/lenis'
 
 export function useSmoothScroll() {
   useEffect(() => {
@@ -22,6 +23,7 @@ export function useSmoothScroll() {
       smoothWheel: true,
       autoRaf: false,
     })
+    setLenisInstance(lenis)
 
     let frameId = 0
 
@@ -34,6 +36,7 @@ export function useSmoothScroll() {
 
     return () => {
       window.cancelAnimationFrame(frameId)
+      setLenisInstance(null)
       lenis.destroy()
     }
   }, [])
