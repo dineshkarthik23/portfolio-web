@@ -3,8 +3,14 @@ import { Menu, Sparkles, X } from 'lucide-react'
 
 import ThemeToggle from '@/components/ThemeToggle'
 import { cn } from '@/utils/cn'
+import { getLenisInstance } from '@/utils/lenis'
 
-export default function Navbar({ navItems, theme, onToggleTheme }) {
+export default function Navbar({
+  navItems,
+  theme,
+  onToggleTheme,
+  activeSection,
+}) {
   const [isOpen, setIsOpen] = useState(false)
 
   const linkClasses =
@@ -14,13 +20,33 @@ export default function Navbar({ navItems, theme, onToggleTheme }) {
     setIsOpen(false)
   }
 
+  function handleNavClick(event, href) {
+    event.preventDefault()
+    const targetId = href.replace('#', '')
+    const target = document.getElementById(targetId)
+    const lenis = getLenisInstance()
+
+    if (!target) {
+      return
+    }
+
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -88 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    window.history.replaceState(null, '', href)
+    handleClose()
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
           className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.28em] text-foreground"
-          onClick={handleClose}
+          onClick={(event) => handleNavClick(event, '#hero')}
         >
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-accent shadow-neon">
             <Sparkles size={16} />
@@ -30,7 +56,16 @@ export default function Navbar({ navItems, theme, onToggleTheme }) {
 
         <div className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={linkClasses}>
+            <a
+              key={item.href}
+              href={item.href}
+              className={cn(
+                linkClasses,
+                activeSection === item.href.replace('#', '') &&
+                  'text-foreground after:block after:h-0.5 after:w-full after:bg-accent',
+              )}
+              onClick={(event) => handleNavClick(event, item.href)}
+            >
               {item.label}
             </a>
           ))}
@@ -60,8 +95,12 @@ export default function Navbar({ navItems, theme, onToggleTheme }) {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition hover:border-border hover:bg-panel hover:text-foreground"
-              onClick={handleClose}
+              className={cn(
+                'rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition hover:border-border hover:bg-panel hover:text-foreground',
+                activeSection === item.href.replace('#', '') &&
+                  'border-accent/30 bg-accent/10 text-foreground',
+              )}
+              onClick={(event) => handleNavClick(event, item.href)}
             >
               {item.label}
             </a>

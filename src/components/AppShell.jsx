@@ -1,4 +1,7 @@
+import { useMemo } from 'react'
+
 import Navbar from '@/components/Navbar'
+import { useActiveSection } from '@/hooks/useActiveSection'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import AboutSection from '@/sections/AboutSection'
 import ContactSection from '@/sections/ContactSection'
@@ -9,6 +12,11 @@ import { navItems } from '@/utils/siteConfig'
 
 export default function AppShell({ theme, onToggleTheme }) {
   useSmoothScroll()
+  const sectionIds = useMemo(
+    () => navItems.map((item) => item.href.replace('#', '')),
+    [],
+  )
+  const activeSection = useActiveSection(sectionIds)
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
@@ -23,6 +31,7 @@ export default function AppShell({ theme, onToggleTheme }) {
         navItems={navItems}
         theme={theme}
         onToggleTheme={onToggleTheme}
+        activeSection={activeSection}
       />
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
