@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, Sparkles, X } from 'lucide-react'
 
 import ThemeToggle from '@/components/ThemeToggle'
@@ -12,13 +12,25 @@ export default function Navbar({
   activeSection,
 }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [pendingSection, setPendingSection] = useState(null)
+  const pendingResetRef = useRef(null)
+
+  const resolvedActiveSection = pendingSection ?? activeSection
 
   const linkClasses =
-    'text-sm font-medium text-muted-foreground transition hover:text-foreground'
+    'relative pb-1 text-lg font-bold text-muted-foreground transition hover:text-foreground'
 
   function handleClose() {
     setIsOpen(false)
   }
+
+  useEffect(() => {
+    return () => {
+      if (pendingResetRef.current) {
+        window.clearTimeout(pendingResetRef.current)
+      }
+    }
+  }, [])
 
   function handleNavClick(event, href) {
     event.preventDefault()
@@ -29,6 +41,14 @@ export default function Navbar({
     if (!target) {
       return
     }
+
+    setPendingSection(targetId)
+    if (pendingResetRef.current) {
+      window.clearTimeout(pendingResetRef.current)
+    }
+    pendingResetRef.current = window.setTimeout(() => {
+      setPendingSection(null)
+    }, 700)
 
     if (lenis) {
       lenis.scrollTo(target, { offset: -88 })
@@ -45,7 +65,7 @@ export default function Navbar({
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
-          className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.28em] text-foreground"
+          className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-[0.24em] text-foreground"
           onClick={(event) => handleNavClick(event, '#hero')}
         >
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-accent shadow-neon">
@@ -61,8 +81,8 @@ export default function Navbar({
               href={item.href}
               className={cn(
                 linkClasses,
-                activeSection === item.href.replace('#', '') &&
-                  'text-foreground after:block after:h-0.5 after:w-full after:bg-accent',
+                resolvedActiveSection === item.href.replace('#', '') &&
+                  'text-foreground after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-accent',
               )}
               onClick={(event) => handleNavClick(event, item.href)}
             >
@@ -96,8 +116,9 @@ export default function Navbar({
               key={item.href}
               href={item.href}
               className={cn(
-                'rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition hover:border-border hover:bg-panel hover:text-foreground',
-                activeSection === item.href.replace('#', '') &&
+                'rounded-2xl border border-transparent px-4 py-3 text-muted-foreground transition hover:border-border hover:bg-panel hover:text-foreground',
+                'text-lg font-bold',
+                resolvedActiveSection === item.href.replace('#', '') &&
                   'border-accent/30 bg-accent/10 text-foreground',
               )}
               onClick={(event) => handleNavClick(event, item.href)}
