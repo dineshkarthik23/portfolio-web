@@ -63,7 +63,7 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="group inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-foreground"
+            className="group inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground"
           >
             <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent-blue/30 bg-accent-blue/10 text-accent-blue shadow-glow-sm transition group-hover:shadow-glow-md">
               <Code2 size={16} />
@@ -83,7 +83,7 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={cn(
-                    'relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-200',
+                    'relative rounded-full px-4 py-2 text-base font-medium transition-all duration-200',
                     isActive
                       ? 'text-foreground'
                       : 'text-muted-foreground hover:text-foreground',
@@ -134,7 +134,7 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href)}
                       className={cn(
-                        'rounded-xl px-4 py-3 text-sm font-medium transition',
+                        'rounded-xl px-4 py-3 text-base font-medium transition',
                         isActive
                           ? 'bg-accent-blue/10 text-accent-blue border border-accent-blue/20'
                           : 'text-muted-foreground hover:bg-muted hover:text-foreground',
