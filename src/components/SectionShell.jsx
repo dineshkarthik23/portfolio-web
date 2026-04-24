@@ -19,39 +19,32 @@ export default function SectionShell({
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    if (!sectionRef.current) {
-      return undefined
-    }
+    if (!sectionRef.current) return undefined
 
-    const context = gsap.context(() => {
+    const ctx = gsap.context(() => {
       const revealItems = sectionRef.current.querySelectorAll('[data-reveal]')
-
-      if (!revealItems.length) {
-        return
-      }
+      if (!revealItems.length) return
 
       gsap.fromTo(
         revealItems,
+        { opacity: 0, y: 24, scale: 0.98 },
         {
-          opacity: 0,
-          y: 20,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power3.out',
-          stagger: 0.08,
+          opacity:  1,
+          y:        0,
+          scale:    1,
+          duration: 0.65,
+          ease:     'power3.out',
+          stagger:  0.09,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
+            start:   'top 78%',
           },
         },
       )
     }, sectionRef)
 
     return () => {
-      context.revert()
+      ctx.revert()
       ScrollTrigger.refresh()
     }
   }, [])
@@ -61,19 +54,15 @@ export default function SectionShell({
       ref={sectionRef}
       id={id}
       className={cn(
-        'scroll-mt-28 rounded-[2rem] border border-border/70 bg-panel/75 p-6 shadow-soft backdrop-blur xl:p-8',
+        'scroll-mt-28 rounded-[2rem] border border-border/60 bg-panel/75 p-6 backdrop-blur shadow-soft xl:p-8',
         className,
       )}
       variants={fadeInUp}
       initial="initial"
       whileInView="animate"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
     >
-      <SectionHeading
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
-      />
+      <SectionHeading eyebrow={eyebrow} title={title} description={description} />
       {children}
     </MotionSection>
   )

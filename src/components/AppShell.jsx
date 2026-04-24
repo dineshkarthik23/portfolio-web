@@ -1,17 +1,43 @@
-import { useMemo } from 'react'
+import { lazy, Suspense, useMemo, Component } from 'react'
 
 import Navbar from '@/components/Navbar'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
-import AboutSection from '@/sections/AboutSection'
-import ContactSection from '@/sections/ContactSection'
-import HeroSection from '@/sections/HeroSection'
+// Direct imports for all five sections — no lazy() swallowing errors silently
+import HeroSection     from '@/sections/HeroSection'
+import AboutSection    from '@/sections/AboutSection'
+import SkillsSection   from '@/sections/SkillsSection'
 import ProjectsSection from '@/sections/ProjectsSection'
-import SkillsSection from '@/sections/SkillsSection'
+import ContactSection  from '@/sections/ContactSection'
 import { navItems } from '@/utils/siteConfig'
+
+// ── Per-section error boundary ────────────────────────────────────
+class SectionErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false, message: '' }
+  }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, message: error?.message ?? String(error) }
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] border border-border/40 bg-panel/40 p-4 text-sm text-muted-foreground">
+          <span>⚠ Section failed to load.</span>
+          <code className="max-w-full overflow-auto text-xs text-neon-pink/70">
+            {this.state.message}
+          </code>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 export default function AppShell({ theme, onToggleTheme }) {
   useSmoothScroll()
+
   const sectionIds = useMemo(
     () => navItems.map((item) => item.href.replace('#', '')),
     [],
@@ -20,11 +46,12 @@ export default function AppShell({ theme, onToggleTheme }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-neon-cyan/20 blur-3xl" />
-        <div className="absolute right-0 top-48 h-80 w-80 rounded-full bg-neon-pink/20 blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-neon-lime/10 blur-3xl" />
-        <div className="absolute inset-0 bg-grid bg-[size:80px_80px] [mask-image:linear-gradient(to_bottom,white,transparent)]" />
+      {/* Fixed ambient blobs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute left-[-10%] top-[-5%] h-[500px] w-[500px] rounded-full bg-accent-blue/8 blur-[120px]" />
+        <div className="absolute right-[-8%] top-[15%] h-[400px] w-[400px] rounded-full bg-accent-purple/8 blur-[100px]" />
+        <div className="absolute bottom-[-5%] left-[30%] h-[400px] w-[400px] rounded-full bg-neon-lime/5 blur-[100px]" />
+        <div className="absolute inset-0 bg-grid bg-[size:72px_72px] opacity-30 [mask-image:linear-gradient(to_bottom,transparent,white_8%,white_92%,transparent)]" />
       </div>
 
       <Navbar
@@ -34,13 +61,19 @@ export default function AppShell({ theme, onToggleTheme }) {
         activeSection={activeSection}
       />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ContactSection />
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+        <SectionErrorBoundary><HeroSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><AboutSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><SkillsSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><ProjectsSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><ContactSection /></SectionErrorBoundary>
       </main>
+
+      <footer className="border-t border-border/40 py-8 text-center">
+        <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground/50">
+          Designed &amp; built by Dheen · {new Date().getFullYear()}
+        </p>
+      </footer>
     </div>
   )
 }
