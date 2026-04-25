@@ -45,12 +45,12 @@ function TypewriterRoles({ roles }) {
 
 // ── Static visual panel (replaces broken 3D canvas) ───────────────
 const CODE_LINES = [
-  { indent: 0, text: 'const dheen = {',          color: 'text-accent-blue' },
-  { indent: 1, text: 'role: "Frontend Dev",',     color: 'text-muted-foreground' },
-  { indent: 1, text: 'stack: ["React", "GSAP"],', color: 'text-muted-foreground' },
-  { indent: 1, text: 'loves: "motion design",',   color: 'text-muted-foreground' },
-  { indent: 1, text: 'available: true,',          color: 'text-green-400' },
-  { indent: 0, text: '}',                          color: 'text-accent-blue' },
+  { indent: 0, text: 'const dinesh = {',            color: 'text-accent-blue' },
+  { indent: 1, text: 'role: "App & Web Dev",',      color: 'text-muted-foreground' },
+  { indent: 1, text: 'stack: ["Flutter","React"],', color: 'text-muted-foreground' },
+  { indent: 1, text: 'loves: "building things",',   color: 'text-muted-foreground' },
+  { indent: 1, text: 'open: true,',                 color: 'text-green-400' },
+  { indent: 0, text: '}',                            color: 'text-accent-blue' },
 ]
 
 const FLOAT_BADGES = [

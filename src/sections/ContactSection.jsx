@@ -107,6 +107,8 @@ export default function ContactSection() {
     return errs
   }
 
+  const RECIPIENT = 'dheenuumavenkat@gmail.com'
+
   function handleSubmit(e) {
     e.preventDefault()
     const errs = validate()
@@ -117,13 +119,22 @@ export default function ContactSection() {
     setErrors({})
     setStatus('sending')
 
-    // Simulate async send
+    // Build mailto: URL with form data so the user's email client opens pre-filled
+    const subject = encodeURIComponent(
+      fields.subject.trim() || `Portfolio Contact from ${fields.name.trim()}`
+    )
+    const body = encodeURIComponent(
+      `Name: ${fields.name.trim()}\nFrom: ${fields.email.trim()}\n\n${fields.message.trim()}`
+    )
+    window.location.href = `mailto:${RECIPIENT}?subject=${subject}&body=${body}`
+
+    // Mark success and reset the form after a short delay
     clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
       setStatus('success')
       setFields(INIT)
       timerRef.current = setTimeout(() => setStatus('idle'), 4000)
-    }, 1800)
+    }, 600)
   }
 
   return (

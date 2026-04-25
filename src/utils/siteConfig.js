@@ -2,196 +2,162 @@ import {
   FaEnvelope,
   FaGithub,
   FaLinkedinIn,
-  FaXTwitter,
 } from 'react-icons/fa6'
 
-// ─── Navigation ────────────────────────────────────────────────
 export const navItems = [
-  { label: 'Home',     href: '#hero' },
-  { label: 'About',    href: '#about' },
-  { label: 'Skills',   href: '#skills' },
+  { label: 'Home', href: '#hero' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Contact',  href: '#contact' },
+  { label: 'Contact', href: '#contact' },
 ]
 
-// ─── Hero ───────────────────────────────────────────────────────
 export const heroData = {
-  greeting:     'Hey there — I\'m',
-  name:         'Dheen',
-  roles:        ['UI/UX Engineer', 'Frontend Developer', '3D Web Creator', 'Creative Technologist'],
-  bio:          'I craft high-performance web experiences with a focus on motion design, interactive 3D, and clean UI systems. I love turning complex ideas into smooth, delightful interfaces.',
-  ctaPrimary:   { label: 'View Projects', href: '#projects' },
-  ctaSecondary: { label: 'Get in Touch',  href: '#contact' },
-  highlights:   ['React + Vite', 'Framer Motion', 'GSAP + Three.js', 'TypeScript', 'Figma'],
+  greeting: 'Hey there — I\'m',
+  name: 'Dinesh Karthik',
+  roles: ['App Developer', 'Web Developer', 'ML Enthusiast', 'B.Tech Student'],
+  bio: 'B.Tech student in Computer & Communication Engineering at Amrita Vishwa Vidhyapeetham.',
+  ctaPrimary: { label: 'View Projects', href: '#projects' },
+  ctaSecondary: { label: 'Get in Touch', href: '#contact' },
+  highlights: ['Flutter', 'React.js', 'Python', 'Firebase', 'Node.js', 'Machine Learning'],
   stats: [
-    { label: 'Years Experience', value: '3+' },
-    { label: 'Projects Shipped', value: '20+' },
-    { label: 'Happy Clients',    value: '15+' },
+    { label: 'Projects Built', value: '3+' },
+    { label: 'Certifications', value: '2' },
+    { label: 'Graduating', value: '2027' },
   ],
 }
 
-// kept for backward compat
 export const heroHighlights = heroData.highlights
-export const heroStats      = heroData.stats
+export const heroStats = heroData.stats
 
-// ─── About ──────────────────────────────────────────────────────
 export const aboutData = {
   bio: [
-    'I\'m a frontend engineer who blends code and design to build web experiences people remember. My work spans interactive UI systems, 3D web visualizations, and motion-rich interfaces.',
-    'When I\'m not shipping features, I\'m exploring generative art, tinkering with shaders, or contributing to open-source design tools.',
+    'I\'m Dinesh Karthik V, a B.Tech student in Computer & Communication Engineering at Amrita Vishwa Vidhyapeetham, Coimbatore (2027). I enjoy building applications that solve real problems.',
+    'My interests span App Development, Machine Learning, Cloud Computing, and IoT. I\'m always exploring new technologies and working on projects that challenge me to think beyond the classroom.',
   ],
   timeline: [
     {
-      year:  '2024',
-      title: 'Senior Frontend Engineer',
-      place: 'Tech Startup · Remote',
-      description: 'Leading the frontend architecture for a B2B SaaS platform — design system, 3D data visualizations, performance optimization.',
+      year: '2023 – 2027',
+      title: 'B.Tech — Computer & Communication Engineering',
+      place: 'Amrita Vishwa Vidhyapeetham · Ettimadai, Coimbatore',
+      description: 'CGPA: 7.4/10. Studying operating systems, machine learning, networking, cloud computing, and agile software development.',
       color: 'blue',
     },
     {
-      year:  '2023',
-      title: 'UI/UX Engineer',
-      place: 'Creative Agency · Hybrid',
-      description: 'Built motion-driven marketing sites and interactive prototypes for global brand campaigns using GSAP and Three.js.',
-      color: 'purple',
-    },
-    {
-      year:  '2022',
-      title: 'Frontend Developer',
-      place: 'Product Studio · On-site',
-      description: 'Delivered pixel-perfect React UIs from Figma, established the component library, and integrated REST + GraphQL APIs.',
-      color: 'cyan',
-    },
-    {
-      year:  '2021',
-      title: 'B.Sc. Computer Science',
-      place: 'University · Graduated with Distinction',
-      description: 'Focused on human-computer interaction, data structures, and algorithmic thinking. Final thesis on procedural 3D web rendering.',
+      year: '2023',
+      title: 'Class XII — CBSE (MPC)',
+      place: 'Notre Dame Of Holy Cross School · Salem',
+      description: 'Percentage: 80%. Completed higher secondary with Mathematics, Physics, and Chemistry stream.',
       color: 'pink',
     },
   ],
   stats: [
-    { label: 'Years Coding', value: '3+' },
-    { label: 'Projects',     value: '20+' },
-    { label: 'Cups of Tea',  value: '∞'   },
-    { label: 'Open Source',  value: '8+'  },
+    { label: 'CGPA', value: '7.4' },
+    { label: 'Projects', value: '3+' },
+    { label: 'Certs', value: '2' },
+    { label: 'Graduating', value: '2027' },
   ],
 }
 
-// ─── Skills ─────────────────────────────────────────────────────
-export const skillCategories = ['All', 'Frontend', 'Motion', '3D', 'Tools']
+export const skillCategories = ['All', 'Languages', 'Web & App', 'ML & Data', 'Tools']
 
 export const skills = [
-  // Frontend
-  { name: 'React',       level: 92, category: 'Frontend', icon: '⚛',  color: 'blue'   },
-  { name: 'TypeScript',  level: 85, category: 'Frontend', icon: 'TS', color: 'blue'   },
-  { name: 'Tailwind CSS',level: 90, category: 'Frontend', icon: '🎨', color: 'cyan'   },
-  { name: 'Next.js',     level: 82, category: 'Frontend', icon: '▲',  color: 'purple' },
-  { name: 'Vite',        level: 88, category: 'Frontend', icon: '⚡', color: 'cyan'   },
+  { name: 'Python', level: 82, category: 'Languages', icon: '🐍', color: 'blue' },
+  { name: 'JavaScript', level: 78, category: 'Languages', icon: 'JS', color: 'cyan' },
+  { name: 'Dart', level: 75, category: 'Languages', icon: '🎯', color: 'blue' },
+  { name: 'Java', level: 70, category: 'Languages', icon: '☕', color: 'purple' },
+  { name: 'C / C++', level: 68, category: 'Languages', icon: '⚙', color: 'cyan' },
 
-  // Motion
-  { name: 'Framer Motion', level: 85, category: 'Motion', icon: '🌊', color: 'purple' },
-  { name: 'GSAP',          level: 80, category: 'Motion', icon: '🏃', color: 'green'  },
-  { name: 'ScrollTrigger', level: 78, category: 'Motion', icon: '📜', color: 'green'  },
-  { name: 'Lenis',         level: 82, category: 'Motion', icon: '🌀', color: 'cyan'   },
+  // Web & App
+  { name: 'Flutter', level: 82, category: 'Web & App', icon: '💙', color: 'blue' },
+  { name: 'React.js', level: 78, category: 'Web & App', icon: '⚛', color: 'cyan' },
+  { name: 'Node.js', level: 72, category: 'Web & App', icon: '🟢', color: 'green' },
+  { name: 'Express.js', level: 70, category: 'Web & App', icon: '🚂', color: 'purple' },
+  { name: 'Firebase', level: 75, category: 'Web & App', icon: '🔥', color: 'pink' },
+  { name: 'MySQL', level: 72, category: 'Web & App', icon: '🗄', color: 'blue' },
 
-  // 3D
-  { name: 'Three.js',     level: 72, category: '3D', icon: '🔷', color: 'blue'   },
-  { name: 'React R3F',    level: 70, category: '3D', icon: '🎯', color: 'purple' },
-  { name: '@drei',        level: 68, category: '3D', icon: '🌐', color: 'cyan'   },
-  { name: 'GLSL Shaders', level: 55, category: '3D', icon: '✨', color: 'pink'   },
+  // ML & Data
+  { name: 'Scikit-learn', level: 75, category: 'ML & Data', icon: '🤖', color: 'purple' },
+  { name: 'NumPy', level: 78, category: 'ML & Data', icon: '🔢', color: 'blue' },
+  { name: 'Pandas', level: 76, category: 'ML & Data', icon: '🐼', color: 'cyan' },
+  { name: 'Google Gemini', level: 65, category: 'ML & Data', icon: '✨', color: 'pink' },
 
   // Tools
-  { name: 'Figma',     level: 80, category: 'Tools', icon: '🖌',  color: 'pink'   },
-  { name: 'Git/GitHub',level: 88, category: 'Tools', icon: '🐙',  color: 'purple' },
-  { name: 'Node.js',   level: 74, category: 'Tools', icon: '🟢',  color: 'green'  },
+  { name: 'Git / GitHub', level: 80, category: 'Tools', icon: '🐙', color: 'purple' },
+  { name: 'VS Code', level: 90, category: 'Tools', icon: '💻', color: 'blue' },
+  { name: 'Jupyter Notebook', level: 78, category: 'Tools', icon: '📓', color: 'cyan' },
+  { name: 'MATLAB', level: 60, category: 'Tools', icon: '📊', color: 'pink' },
 ]
 
-// kept for backward compat
 export const skillGroups = [
   {
-    title: 'Frontend Core',
-    description: 'The stack that powers fast UI delivery and maintainable design systems.',
-    items: skills.filter(s => s.category === 'Frontend').map(s => ({ name: s.name, level: s.level })),
+    title: 'Languages',
+    description: 'Core programming languages I write day-to-day.',
+    items: skills.filter(s => s.category === 'Languages').map(s => ({ name: s.name, level: s.level })),
   },
   {
-    title: 'Motion Stack',
-    description: 'Lightweight interactions for reveal patterns, transitions, and scroll rhythm.',
-    items: skills.filter(s => s.category === 'Motion').map(s => ({ name: s.name, level: s.level })),
+    title: 'Web & App',
+    description: 'Frameworks and platforms I build full projects with.',
+    items: skills.filter(s => s.category === 'Web & App').map(s => ({ name: s.name, level: s.level })),
   },
   {
-    title: '3D Stack',
-    description: 'Ready for the next phase where immersive visuals and 3D scenes are introduced.',
-    items: skills.filter(s => s.category === '3D').map(s => ({ name: s.name, level: s.level })),
+    title: 'ML & Data',
+    description: 'Libraries and tools for machine learning pipelines.',
+    items: skills.filter(s => s.category === 'ML & Data').map(s => ({ name: s.name, level: s.level })),
   },
 ]
 
-// ─── Projects ───────────────────────────────────────────────────
 export const projects = [
   {
-    id:          1,
-    featured:    true,
-    title:       'NeonCommerce — Headless Storefront',
-    description: 'A full-stack e-commerce platform with headless CMS, real-time inventory, and a glass-morphism UI system. Built for performance-first rendering with React Server Components.',
-    tags:        ['React', 'Next.js', 'Tailwind', 'Framer Motion', 'Stripe'],
-    github:      'https://github.com/yourhandle/neon-commerce',
-    demo:        'https://neon-commerce.vercel.app',
-    gradient:    'from-accent-blue/20 to-accent-purple/20',
-    accentColor: 'blue',
-    year:        '2024',
-  },
-  {
-    id:          2,
-    featured:    false,
-    title:       'Creative Studio Landing',
-    description: 'A scroll-driven marketing page with parallax sections, custom cursor, and WebGL distortion effects. Achieved 99 Lighthouse performance score.',
-    tags:        ['Vite', 'GSAP', 'Three.js', 'Lenis'],
-    github:      'https://github.com/yourhandle/studio-landing',
-    demo:        'https://studio-landing.vercel.app',
-    gradient:    'from-accent-purple/20 to-neon-pink/20',
-    accentColor: 'purple',
-    year:        '2023',
-  },
-  {
-    id:          3,
-    featured:    false,
-    title:       'LifeOS — Personal Dashboard',
-    description: 'A full-featured productivity app with todos, goals, ideas, and expense tracking. Built with Flutter + Firebase, shipped on Android and iOS.',
-    tags:        ['Flutter', 'Firebase', 'Dart', 'Riverpod'],
-    github:      'https://github.com/yourhandle/lifeos',
-    demo:        null,
-    gradient:    'from-accent-cyan/20 to-neon-lime/20',
+    id: 1,
+    featured: true,
+    title: 'ChargeIQ — EV Charging & Trip Planning App',
+    description: 'Real-time EV charging locator using Google Maps SDK and Places API with live station status, connector types, and distance-based sorting. Intelligent trip planner powered by Gemini AI to optimise routes with charging stops based on vehicle range.',
+    tags: ['Flutter', 'Firebase', 'Google Maps', 'Gemini AI'],
+    github: 'https://github.com/lithigesh/ChargeIQ',
+    demo: null,
+    gradient: 'from-cyan-500/20 to-blue-500/20',
     accentColor: 'cyan',
-    year:        '2024',
+    year: '2025–26',
   },
   {
-    id:          4,
-    featured:    false,
-    title:       'Shader Playground',
-    description: 'An interactive GLSL shader explorer where users can tweak uniforms in real-time and export animations as GIFs. Built with React Three Fiber.',
-    tags:        ['R3F', 'GLSL', 'Three.js', 'React'],
-    github:      'https://github.com/yourhandle/shader-lab',
-    demo:        'https://shader-lab.vercel.app',
-    gradient:    'from-neon-pink/20 to-accent-blue/20',
-    accentColor: 'pink',
-    year:        '2023',
+    id: 2,
+    featured: false,
+    title: 'ShowBookie — Movie Ticket Booking System',
+    description: 'Web-based ticket booking platform with seat selection, secure payments, and RESTful API integration. Optimised relational database schema supporting booking, cancellation, and instant rebooking features.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express.js', 'MySQL'],
+    github: 'https://github.com/dineshkarthik23/ShowBookie',
+    demo: null,
+    gradient: 'from-purple-500/20 to-pink-500/20',
+    accentColor: 'purple',
+    year: '2025',
+  },
+  {
+    id: 3,
+    featured: false,
+    title: 'ECG Arrhythmia Classification System',
+    description: 'Automated pipeline for detecting arrhythmias from 12-lead ECG signals using feature extraction (QRS, HRV, RR intervals). Applied SVM, KNN, and Random Forest with hyperparameter tuning and SMOTE to improve classification performance.',
+    tags: ['Python', 'Scikit-learn', 'NumPy', 'Pandas'],
+    github: 'https://github.com/dineshkarthik23/Classification-of-Arrhythymias-in-ECG',
+    demo: null,
+    gradient: 'from-green-500/20 to-cyan-500/20',
+    accentColor: 'cyan',
+    year: '2025',
   },
 ]
 
-// kept for backward compat
 export const projectPlaceholders = projects
 
 // ─── Contact ────────────────────────────────────────────────────
 export const contactData = {
-  heading:     'Let\'s build something great',
-  subheading:  'Available for freelance projects and full-time opportunities.',
-  email:       'hello@dheen.dev',
-  availability: 'Open to work · Typically replies within 24h',
+  heading: 'Let\'s build something together',
+  subheading: 'Open to internships, collaborations, and interesting projects.',
+  email: 'dheenuumavenkat@gmail.com',
+  availability: 'Available for internships & collaborations',
 }
 
 export const contactLinks = [
-  { label: 'Email',    href: 'mailto:hello@dheen.dev',                 icon: FaEnvelope },
-  { label: 'GitHub',   href: 'https://github.com/yourhandle',          icon: FaGithub },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/yourhandle',     icon: FaLinkedinIn },
-  { label: 'Twitter',  href: 'https://twitter.com/yourhandle',         icon: FaXTwitter },
+  { label: 'Email', href: 'mailto:dheenuumavenkat@gmail.com', icon: FaEnvelope },
+  { label: 'GitHub', href: 'https://github.com/dineshkarthik23', icon: FaGithub },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dinesh-karthik-v-252634290/', icon: FaLinkedinIn },
 ]

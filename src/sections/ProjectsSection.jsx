@@ -8,14 +8,13 @@ import { fadeInUp } from '@/utils/animations'
 // Direct synchronous import — safe, siteConfig.js is confirmed working
 import { projects as configProjects } from '@/utils/siteConfig'
 
-// ── Fallback cards if configProjects is empty / undefined ─────────
 const FALLBACK_PROJECTS = [
   {
     id: 'f1', featured: true,
     title: 'NeonCommerce — Headless Storefront',
     description: 'A full-stack e-commerce platform with headless CMS, real-time inventory, and a glassmorphism UI system.',
     tags: ['React', 'Next.js', 'Tailwind', 'Stripe'],
-    github: 'https://github.com/yourhandle', demo: null,
+    github: 'https://github.com/dineshkarthik23', demo: null,
     gradient: 'from-cyan-500/20 to-purple-500/20',
     accentColor: 'blue', year: '2024',
   },
@@ -24,7 +23,7 @@ const FALLBACK_PROJECTS = [
     title: 'Creative Studio Landing',
     description: 'Scroll-driven marketing page with parallax, custom cursor, and WebGL distortion. 99 Lighthouse score.',
     tags: ['Vite', 'GSAP', 'Three.js', 'Lenis'],
-    github: 'https://github.com/yourhandle', demo: null,
+    github: 'https://github.com/dineshkarthik23', demo: null,
     gradient: 'from-purple-500/20 to-pink-500/20',
     accentColor: 'purple', year: '2023',
   },
@@ -33,7 +32,7 @@ const FALLBACK_PROJECTS = [
     title: 'LifeOS Dashboard',
     description: 'Full-featured productivity app — todos, goals, ideas, and expense tracking. Flutter + Firebase.',
     tags: ['Flutter', 'Firebase', 'Dart'],
-    github: 'https://github.com/yourhandle', demo: null,
+    github: 'https://github.com/dineshkarthik23', demo: null,
     gradient: 'from-cyan-400/20 to-green-400/20',
     accentColor: 'cyan', year: '2024',
   },
@@ -45,7 +44,7 @@ const safeProjects = Array.isArray(configProjects) && configProjects.length > 0
 
 export default function ProjectsSection() {
   const featured = safeProjects.find((p) => p.featured)
-  const rest     = safeProjects.filter((p) => !p.featured)
+  const rest = safeProjects.filter((p) => !p.featured)
 
   return (
     <SectionShell
@@ -86,7 +85,7 @@ export default function ProjectsSection() {
       >
         <Button
           as="a"
-          href="https://github.com/yourhandle"
+          href="https://github.com/dineshkarthik23"
           target="_blank"
           rel="noreferrer"
           variant="outline"

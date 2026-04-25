@@ -8,8 +8,8 @@ import { cn } from '@/utils/cn'
 import { getLenisInstance } from '@/utils/lenis'
 
 export default function Navbar({ navItems, theme, onToggleTheme, activeSection }) {
-  const [isOpen, setIsOpen]           = useState(false)
-  const [isScrolled, setIsScrolled]   = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const [pendingSection, setPendingSection] = useState(null)
   const pendingResetRef = useRef(null)
 
@@ -27,9 +27,9 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
 
   function handleNavClick(event, href) {
     event.preventDefault()
-    const id     = href.replace('#', '')
+    const id = href.replace('#', '')
     const target = document.getElementById(id)
-    const lenis  = getLenisInstance()
+    const lenis = getLenisInstance()
 
     if (!target) return
 
@@ -68,7 +68,7 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
             <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent-blue/30 bg-accent-blue/10 text-accent-blue shadow-glow-sm transition group-hover:shadow-glow-md">
               <Code2 size={16} />
             </span>
-            <span className="text-gradient-cyan hidden sm:inline">Dheen</span>
+            <span className="text-gradient-cyan hidden sm:inline">Dinesh Karthik</span>
             <span className="text-muted-foreground hidden sm:inline">/</span>
             <span className="hidden text-sm font-normal text-muted-foreground sm:inline">portfolio</span>
           </a>

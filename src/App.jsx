@@ -2,7 +2,6 @@ import { Component } from 'react'
 import AppShell from '@/components/AppShell'
 import { useTheme } from '@/hooks/useTheme'
 
-// Root error boundary — last-resort catch so the page never shows pure white
 class RootErrorBoundary extends Component {
   constructor(props) {
     super(props)

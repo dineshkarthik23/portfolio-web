@@ -10,13 +10,12 @@ import { cn } from '@/utils/cn'
 const MotionDiv = motion.div
 
 const colorMap = {
-  blue:   { dot: 'bg-accent-blue',   line: 'bg-accent-blue/30',   badge: 'bg-accent-blue/10 text-accent-blue border-accent-blue/20' },
+  blue: { dot: 'bg-accent-blue', line: 'bg-accent-blue/30', badge: 'bg-accent-blue/10 text-accent-blue border-accent-blue/20' },
   purple: { dot: 'bg-accent-purple', line: 'bg-accent-purple/30', badge: 'bg-accent-purple/10 text-accent-purple border-accent-purple/20' },
-  cyan:   { dot: 'bg-accent-cyan',   line: 'bg-accent-cyan/30',   badge: 'bg-accent-cyan/10 text-accent-cyan border-accent-cyan/20' },
-  pink:   { dot: 'bg-neon-pink',     line: 'bg-neon-pink/30',     badge: 'bg-neon-pink/10 text-neon-pink border-neon-pink/20' },
+  cyan: { dot: 'bg-accent-cyan', line: 'bg-accent-cyan/30', badge: 'bg-accent-cyan/10 text-accent-cyan border-accent-cyan/20' },
+  pink: { dot: 'bg-neon-pink', line: 'bg-neon-pink/30', badge: 'bg-neon-pink/10 text-neon-pink border-neon-pink/20' },
 }
 
-// ── Animated stat counter ────────────────────────────────────────
 function StatCard({ label, value, delay = 0 }) {
   return (
     <MotionDiv
@@ -30,7 +29,6 @@ function StatCard({ label, value, delay = 0 }) {
   )
 }
 
-// ── Timeline item ────────────────────────────────────────────────
 function TimelineItem({ item, index, isLast }) {
   const c = colorMap[item.color] ?? colorMap.blue
   return (
