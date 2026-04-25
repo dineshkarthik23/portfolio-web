@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { FileDown, Eye } from 'lucide-react'
 
 import SectionShell from '@/components/SectionShell'
 import { gsap, ScrollTrigger } from '@/utils/gsap'
@@ -144,6 +145,37 @@ export default function AboutSection() {
         {aboutData.stats.map((s, i) => (
           <StatCard key={s.label} label={s.label} value={s.value} delay={i * 0.06} />
         ))}
+      </MotionDiv>
+
+      {/* ── Resume ── */}
+      <MotionDiv
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-accent-blue/20 bg-accent-blue/5 p-6 sm:flex-row sm:justify-between backdrop-blur"
+      >
+        <div>
+          <p className="text-sm font-semibold text-foreground">My Resume</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">B.Tech · Computer & Communication Engineering · Amrita Vishwa Vidhyapeetham</p>
+        </div>
+        <div className="flex shrink-0 gap-3">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-accent-blue/30 bg-panel/80 px-4 py-2 text-sm font-medium text-accent-blue transition hover:bg-accent-blue/10"
+          >
+            <Eye size={14} /> View
+          </a>
+          <a
+            href="/resume.pdf"
+            download="Dinesh_Karthik_Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-accent-blue/30 bg-accent-blue/10 px-4 py-2 text-sm font-semibold text-accent-blue transition hover:bg-accent-blue/20"
+          >
+            <FileDown size={14} /> Download
+          </a>
+        </div>
       </MotionDiv>
     </SectionShell>
   )

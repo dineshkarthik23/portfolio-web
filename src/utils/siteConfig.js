@@ -53,7 +53,7 @@ export const aboutData = {
   ],
   stats: [
     { label: 'CGPA', value: '7.4' },
-    { label: 'Projects', value: '3+' },
+    { label: 'Projects', value: '4+' },
     { label: 'Certs', value: '2' },
     { label: 'Graduating', value: '2027' },
   ],
@@ -174,4 +174,23 @@ export const contactLinks = [
   { label: 'Email', href: 'mailto:dheenuumavenkat@gmail.com', icon: FaEnvelope },
   { label: 'GitHub', href: 'https://github.com/dineshkarthik23', icon: FaGithub },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dinesh-karthik-v-252634290/', icon: FaLinkedinIn },
+]
+
+export const certifications = [
+  {
+    id: 'c1',
+    title: 'Introduction to Software Engineering',
+    issuer: 'IBM',
+    date: 'Jun 2025',
+    color: 'blue',
+    icon: '🏅',
+  },
+  {
+    id: 'c2',
+    title: 'Networking Basics',
+    issuer: 'Cisco',
+    date: 'Apr 2026',
+    color: 'cyan',
+    icon: '🌐',
+  },
 ]
