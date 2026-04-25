@@ -111,14 +111,7 @@ export default function AboutSection() {
             </p>
           ))}
 
-          {/* Highlight chips */}
-          <div className="flex flex-wrap gap-2 pt-2">
-            {['React', 'Three.js', 'GSAP', 'Figma', 'TypeScript'].map((t) => (
-              <span key={t} className="rounded-full border border-accent-blue/20 bg-accent-blue/8 px-3 py-1 text-xs font-medium text-accent-blue">
-                {t}
-              </span>
-            ))}
-          </div>
+
         </MotionDiv>
 
         {/* Right: Timeline */}

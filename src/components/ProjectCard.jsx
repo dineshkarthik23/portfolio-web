@@ -1,15 +1,15 @@
 import { useRef, useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Download } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 
 import { cn } from '@/utils/cn'
 
 const accentMap = {
-  blue:   { tag: 'bg-accent-blue/10 text-accent-blue border-accent-blue/20',     num: 'text-accent-blue',   border: 'hover:border-accent-blue/40',   shadow: 'hover:shadow-glow-sm' },
+  blue: { tag: 'bg-accent-blue/10 text-accent-blue border-accent-blue/20', num: 'text-accent-blue', border: 'hover:border-accent-blue/40', shadow: 'hover:shadow-glow-sm' },
   purple: { tag: 'bg-accent-purple/10 text-accent-purple border-accent-purple/20', num: 'text-accent-purple', border: 'hover:border-accent-purple/40', shadow: 'hover:shadow-glow-purple-sm' },
-  cyan:   { tag: 'bg-accent-cyan/10 text-accent-cyan border-accent-cyan/20',     num: 'text-accent-cyan',   border: 'hover:border-accent-cyan/40',   shadow: 'hover:shadow-glow-sm' },
-  pink:   { tag: 'bg-neon-pink/10 text-neon-pink border-neon-pink/20',           num: 'text-neon-pink',     border: 'hover:border-neon-pink/40',     shadow: '' },
+  cyan: { tag: 'bg-accent-cyan/10 text-accent-cyan border-accent-cyan/20', num: 'text-accent-cyan', border: 'hover:border-accent-cyan/40', shadow: 'hover:shadow-glow-sm' },
+  pink: { tag: 'bg-neon-pink/10 text-neon-pink border-neon-pink/20', num: 'text-neon-pink', border: 'hover:border-neon-pink/40', shadow: '' },
 }
 
 // Fallback data for safety
@@ -41,8 +41,8 @@ export default function ProjectCard({ project: projectProp, index, featured = fa
     if (!card) return
     const rect = card.getBoundingClientRect()
     setGlowPos({
-      x: ((e.clientX - rect.left) / rect.width)  * 100,
-      y: ((e.clientY - rect.top)  / rect.height) * 100,
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
     })
   }, [])
 
@@ -125,6 +125,15 @@ export default function ProjectCard({ project: projectProp, index, featured = fa
             <a href={project.demo} target="_blank" rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-accent-blue/30 bg-accent-blue/10 px-3 py-1.5 text-xs font-semibold text-accent-blue transition hover:bg-accent-blue/20">
               <ExternalLink size={11} /> Live Demo
+            </a>
+          )}
+          {project.downloadUrl && (
+            <a
+              href={project.downloadUrl}
+              download="LifeOS.apk"
+              className="inline-flex items-center gap-1.5 rounded-full border border-neon-lime/30 bg-neon-lime/10 px-3 py-1.5 text-xs font-semibold text-neon-lime transition hover:bg-neon-lime/20"
+            >
+              <Download size={11} /> Download APK
             </a>
           )}
         </div>

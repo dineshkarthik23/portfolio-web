@@ -96,20 +96,6 @@ function HeroVisualPanel() {
         />
       </div>
 
-      {/* Floating tech badges */}
-      {FLOAT_BADGES.map(({ label, delay, ...pos }) => (
-        <MotionDiv
-          key={label}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute rounded-full border border-border/60 bg-panel/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-soft backdrop-blur"
-          style={pos}
-        >
-          {label}
-        </MotionDiv>
-      ))}
-
       {/* Code card */}
       <MotionDiv
         initial={{ opacity: 0, y: 18 }}
@@ -143,10 +129,7 @@ function HeroVisualPanel() {
         />
       </MotionDiv>
 
-      {/* Bottom label */}
-      <p className="absolute bottom-4 right-5 text-[10px] uppercase tracking-[0.22em] text-muted-foreground/40">
-        Frontend · Motion · 3D
-      </p>
+
     </div>
   )
 }

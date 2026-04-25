@@ -71,7 +71,7 @@ export default function AppShell({ theme, onToggleTheme }) {
 
       <footer className="border-t border-border/40 py-8 text-center">
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground/50">
-          Designed &amp; built by Dheen · {new Date().getFullYear()}
+          Designed &amp; built by Dinesh Karthik · {new Date().getFullYear()}
         </p>
       </footer>
     </div>

@@ -29,12 +29,14 @@ const FALLBACK_PROJECTS = [
   },
   {
     id: 'f3', featured: false,
-    title: 'LifeOS Dashboard',
-    description: 'Full-featured productivity app — todos, goals, ideas, and expense tracking. Flutter + Firebase.',
-    tags: ['Flutter', 'Firebase', 'Dart'],
-    github: 'https://github.com/dineshkarthik23', demo: null,
-    gradient: 'from-cyan-400/20 to-green-400/20',
-    accentColor: 'cyan', year: '2024',
+    title: 'LifeOS — Personal Productivity App',
+    description: 'Engineered a high-performance productivity suite unifying tasks, notes, expenses, and goals. Built with Firebase real-time sync and an offline-first architecture, it delivers a zero-latency UX across devices. Features a premium dark-mode UI with integrated budget analytics and goal tracking.',
+    tags: ['Flutter', 'Firebase', 'Firestore', 'Dart'],
+    github: 'https://github.com/dineshkarthik23/LifeOS',
+    downloadUrl: '/LifeOS.apk',
+    demo: null,
+    gradient: 'from-violet-500/20 to-purple-500/20',
+    accentColor: 'purple', year: '2024',
   },
 ]
 
