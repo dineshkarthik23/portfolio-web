@@ -53,14 +53,6 @@ const CODE_LINES = [
   { indent: 0, text: '}',                            color: 'text-accent-blue' },
 ]
 
-const FLOAT_BADGES = [
-  { label: 'React + Vite',    top: '12%', left: '8%',  delay: 0 },
-  { label: 'Framer Motion',   top: '28%', right: '6%', delay: 0.15 },
-  { label: 'GSAP',            top: '55%', left: '6%',  delay: 0.3 },
-  { label: 'Three.js',        top: '72%', right: '8%', delay: 0.45 },
-  { label: 'TypeScript',      top: '88%', left: '18%', delay: 0.6 },
-]
-
 function HeroVisualPanel() {
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden select-none">
@@ -134,7 +126,6 @@ function HeroVisualPanel() {
   )
 }
 
-// ── Main ──────────────────────────────────────────────────────────
 export default function HeroSection() {
   return (
     <MotionSection
@@ -181,17 +172,6 @@ export default function HeroSection() {
             <Button as="a" href={heroData.ctaSecondary.href} variant="outline" size="lg">
               {heroData.ctaSecondary.label} <FiArrowUpRight size={16} />
             </Button>
-          </MotionDiv>
-
-          <MotionDiv variants={fadeInUp} className="flex flex-wrap gap-2">
-            {heroData.highlights.map((hl) => (
-              <span
-                key={hl}
-                className="rounded-full border border-border/60 bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground"
-              >
-                {hl}
-              </span>
-            ))}
           </MotionDiv>
 
           <MotionDiv variants={fadeInUp} className="flex flex-wrap gap-8 border-t border-border/40 pt-6">

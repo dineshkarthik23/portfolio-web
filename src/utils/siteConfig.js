@@ -21,7 +21,7 @@ export const heroData = {
   ctaSecondary: { label: 'Get in Touch', href: '#contact' },
   highlights: ['Flutter', 'React.js', 'Python', 'Firebase', 'Node.js', 'Machine Learning'],
   stats: [
-    { label: 'Projects Built', value: '3+' },
+    { label: 'Projects Built', value: '4+' },
     { label: 'Certifications', value: '2' },
     { label: 'Graduating', value: '2027' },
   ],
@@ -40,7 +40,7 @@ export const aboutData = {
       year: '2023 – 2027',
       title: 'B.Tech — Computer & Communication Engineering',
       place: 'Amrita Vishwa Vidhyapeetham · Ettimadai, Coimbatore',
-      description: 'CGPA: 7.4/10. Studying operating systems, machine learning, networking, cloud computing, and agile software development.',
+      description: 'CGPA: 7.49/10. Studying operating systems, machine learning, networking, cloud computing, and agile software development.',
       color: 'blue',
     },
     {
@@ -52,7 +52,7 @@ export const aboutData = {
     },
   ],
   stats: [
-    { label: 'CGPA', value: '7.4' },
+    { label: 'CGPA', value: '7.49' },
     { label: 'Projects', value: '4+' },
     { label: 'Certs', value: '2' },
     { label: 'Graduating', value: '2027' },

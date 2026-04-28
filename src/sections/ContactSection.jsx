@@ -9,10 +9,10 @@ import { cn } from '@/utils/cn'
 
 const MotionDiv = motion.div
 
-// ── Floating label input ─────────────────────────────────────────
+
 function FloatingInput({ id, label, type = 'text', multiline = false, value, onChange, error }) {
-  const hasValue  = value.length > 0
-  const Tag       = multiline ? 'textarea' : 'input'
+  const hasValue = value.length > 0
+  const Tag = multiline ? 'textarea' : 'input'
   const baseClass = cn(
     'peer w-full rounded-xl border bg-panel/80 px-4 py-3 text-sm text-foreground outline-none transition-all duration-200',
     'placeholder-transparent',
@@ -55,7 +55,6 @@ function FloatingInput({ id, label, type = 'text', multiline = false, value, onC
   )
 }
 
-// ── Contact link card ─────────────────────────────────────────────
 function ContactLinkCard({ link, index }) {
   const Icon = link.icon
   return (
@@ -84,15 +83,14 @@ function ContactLinkCard({ link, index }) {
   )
 }
 
-// ── Main ─────────────────────────────────────────────────────────
 const INIT = { name: '', email: '', subject: '', message: '' }
 const ERRORS_INIT = {}
 
 export default function ContactSection() {
-  const [fields, setFields]     = useState(INIT)
-  const [errors, setErrors]     = useState(ERRORS_INIT)
-  const [status, setStatus]     = useState('idle') // idle | sending | success | error
-  const timerRef                = useRef(null)
+  const [fields, setFields] = useState(INIT)
+  const [errors, setErrors] = useState(ERRORS_INIT)
+  const [status, setStatus] = useState('idle')
+  const timerRef = useRef(null)
 
   function setField(key) {
     return (val) => setFields((f) => ({ ...f, [key]: val }))
@@ -100,14 +98,12 @@ export default function ContactSection() {
 
   function validate() {
     const errs = {}
-    if (!fields.name.trim())    errs.name    = 'Name is required'
-    if (!fields.email.trim())   errs.email   = 'Email is required'
+    if (!fields.name.trim()) errs.name = 'Name is required'
+    if (!fields.email.trim()) errs.email = 'Email is required'
     else if (!/\S+@\S+\.\S+/.test(fields.email)) errs.email = 'Please enter a valid email'
     if (!fields.message.trim()) errs.message = 'Message is required'
     return errs
   }
-
-  const RECIPIENT = 'dheenuumavenkat@gmail.com'
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -119,22 +115,12 @@ export default function ContactSection() {
     setErrors({})
     setStatus('sending')
 
-    // Build mailto: URL with form data so the user's email client opens pre-filled
-    const subject = encodeURIComponent(
-      fields.subject.trim() || `Portfolio Contact from ${fields.name.trim()}`
-    )
-    const body = encodeURIComponent(
-      `Name: ${fields.name.trim()}\nFrom: ${fields.email.trim()}\n\n${fields.message.trim()}`
-    )
-    window.location.href = `mailto:${RECIPIENT}?subject=${subject}&body=${body}`
-
-    // Mark success and reset the form after a short delay
     clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
       setStatus('success')
       setFields(INIT)
       timerRef.current = setTimeout(() => setStatus('idle'), 4000)
-    }, 600)
+    }, 1800)
   }
 
   return (
