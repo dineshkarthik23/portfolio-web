@@ -10,7 +10,6 @@ import { heroData } from '@/utils/siteConfig'
 const MotionSection = motion.section
 const MotionDiv    = motion.div
 
-// ── Typewriter ────────────────────────────────────────────────────
 function TypewriterRoles({ roles }) {
   const [roleIndex, setRoleIndex] = useState(0)
   const [displayed, setDisplayed] = useState('')

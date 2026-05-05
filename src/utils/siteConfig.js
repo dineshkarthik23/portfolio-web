@@ -127,7 +127,7 @@ export const projects = [
     description: 'Web-based ticket booking platform with seat selection, secure payments, and RESTful API integration. Optimised relational database schema supporting booking, cancellation, and instant rebooking features.',
     tags: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express.js', 'MySQL'],
     github: 'https://github.com/dineshkarthik23/ShowBookie',
-    demo: null,
+    demo: 'https://show-bookie.vercel.app/',
     gradient: 'from-purple-500/20 to-pink-500/20',
     accentColor: 'purple',
     year: '2025',
