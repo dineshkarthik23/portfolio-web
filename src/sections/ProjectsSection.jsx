@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
+import { ExternalLink, ChevronDown, ChevronUp, Download } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import { projects } from '@/utils/siteConfig'
 
@@ -33,6 +33,7 @@ function CaseStudy({ cs }) {
 function ProjectCard({ project, index }) {
   const [expanded, setExpanded] = useState(false)
   const accent = ACCENT[project.accentColor] || '#00f5ff'
+  const downloadFileName = project.downloadUrl?.split('/').pop()
 
   return (
     <div
@@ -124,6 +125,23 @@ function ProjectCard({ project, index }) {
             onMouseLeave={e => (e.currentTarget.style.background=`${accent}15`)}
             >
               <ExternalLink size={13} /> Live Demo
+            </a>
+          )}
+          {project.downloadUrl && (
+            <a
+              href={project.downloadUrl}
+              download={downloadFileName}
+              style={{
+                display:'inline-flex', alignItems:'center', gap:'0.35rem',
+                padding:'0.4rem 0.85rem', borderRadius:99,
+                background:`${accent}15`, border:`1px solid ${accent}30`,
+                color: accent, fontSize:'0.75rem', fontWeight:600,
+                transition:'background 0.2s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background=`${accent}28`)}
+              onMouseLeave={e => (e.currentTarget.style.background=`${accent}15`)}
+            >
+              <Download size={13} /> Download APK
             </a>
           )}
 

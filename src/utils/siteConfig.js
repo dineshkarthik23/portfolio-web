@@ -192,6 +192,7 @@ export const projects = [
     tags: ['Flutter', 'Firebase', 'Dart', 'Google Maps', 'Gemini AI'],
     github: 'https://github.com/dineshkarthik23/ChargeIQ',
     demo: null,
+    downloadUrl: '/ChargeIQ.apk',
     accentColor: 'cyan',
     year: '2025–26',
     caseStudy: {

@@ -30,6 +30,7 @@ export default function ProjectCard({ project: projectProp, index, featured = fa
   // Safe guard — use placeholder if project prop is missing/undefined
   const project = projectProp ?? PLACEHOLDER_PROJECTS[index % 2]
   const cardRef = useRef(null)
+  const downloadFileName = project.downloadUrl?.split('/').pop()
 
   // Glow position state — plain state, no Framer Motion values needed
   const [glowPos, setGlowPos] = useState({ x: 50, y: 50 })
@@ -130,7 +131,7 @@ export default function ProjectCard({ project: projectProp, index, featured = fa
           {project.downloadUrl && (
             <a
               href={project.downloadUrl}
-              download="LifeOS.apk"
+              download={downloadFileName}
               className="inline-flex items-center gap-1.5 rounded-full border border-neon-lime/30 bg-neon-lime/10 px-3 py-1.5 text-xs font-semibold text-neon-lime transition hover:bg-neon-lime/20"
             >
               <Download size={11} /> Download APK
