@@ -1,15 +1,20 @@
-import { lazy, Suspense, useMemo, Component } from 'react'
-
+import { Component, useMemo } from 'react'
 import Navbar from '@/components/Navbar'
+import CustomCursor from '@/components/CustomCursor'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
-// Direct imports for all five sections — no lazy() swallowing errors silently
-import HeroSection     from '@/sections/HeroSection'
-import AboutSection    from '@/sections/AboutSection'
-import SkillsSection   from '@/sections/SkillsSection'
-import ProjectsSection from '@/sections/ProjectsSection'
-import ContactSection  from '@/sections/ContactSection'
+import { useFadeUpObserver } from '@/hooks/useFadeUpObserver'
 import { navItems } from '@/utils/siteConfig'
+
+// ── Section imports ───────────────────────────────────────────────
+import HeroSection           from '@/sections/HeroSection'
+import AboutSection          from '@/sections/AboutSection'
+import TechStackSection      from '@/sections/TechStackSection'
+import SkillsSection         from '@/sections/SkillsSection'
+import ProjectsSection       from '@/sections/ProjectsSection'
+import CertificationsSection from '@/sections/CertificationsSection'
+import GitHubSection         from '@/sections/GitHubSection'
+import ContactSection        from '@/sections/ContactSection'
 
 // ── Per-section error boundary ────────────────────────────────────
 class SectionErrorBoundary extends Component {
@@ -23,9 +28,21 @@ class SectionErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] border border-border/40 bg-panel/40 p-4 text-sm text-muted-foreground">
-          <span>⚠ Section failed to load.</span>
-          <code className="max-w-full overflow-auto text-xs text-neon-pink/70">
+        <div style={{
+          minHeight: 160,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          borderRadius: 20,
+          border: '1px solid rgba(255,107,107,0.2)',
+          background: 'rgba(255,107,107,0.05)',
+          padding: '2rem',
+          margin: '1rem 0',
+        }}>
+          <span style={{ color: '#ff6b6b', fontSize: '0.9rem' }}>⚠ Section failed to load.</span>
+          <code style={{ fontSize: '0.75rem', color: '#64748b', maxWidth: 600, textAlign: 'center' }}>
             {this.state.message}
           </code>
         </div>
@@ -37,23 +54,32 @@ class SectionErrorBoundary extends Component {
 
 export default function AppShell({ theme, onToggleTheme }) {
   useSmoothScroll()
+  useFadeUpObserver()
 
   const sectionIds = useMemo(
-    () => navItems.map((item) => item.href.replace('#', '')),
+    () => navItems.map(item => item.href.replace('#', '')),
     [],
   )
   const activeSection = useActiveSection(sectionIds)
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+    <div style={{
+      minHeight: '100vh',
+      background: 'var(--bg)',
+      color: 'var(--text)',
+      overflowX: 'clip',
+    }}>
+      {/* Custom cursor */}
+      <CustomCursor />
+
       {/* Fixed ambient blobs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="absolute left-[-10%] top-[-5%] h-[500px] w-[500px] rounded-full bg-accent-blue/8 blur-[120px]" />
-        <div className="absolute right-[-8%] top-[15%] h-[400px] w-[400px] rounded-full bg-accent-purple/8 blur-[100px]" />
-        <div className="absolute bottom-[-5%] left-[30%] h-[400px] w-[400px] rounded-full bg-neon-lime/5 blur-[100px]" />
-        <div className="absolute inset-0 bg-grid bg-[size:72px_72px] opacity-30 [mask-image:linear-gradient(to_bottom,transparent,white_8%,white_92%,transparent)]" />
+      <div style={{ pointerEvents:'none', position:'fixed', inset:0, zIndex:0, overflow:'hidden' }} aria-hidden="true">
+        <div style={{ position:'absolute', left:'-10%', top:'-5%', width:500, height:500, borderRadius:'50%', background:'rgba(0,245,255,0.04)', filter:'blur(120px)' }} />
+        <div style={{ position:'absolute', right:'-8%', top:'15%', width:400, height:400, borderRadius:'50%', background:'rgba(124,58,237,0.04)', filter:'blur(100px)' }} />
+        <div style={{ position:'absolute', bottom:'-5%', left:'30%', width:400, height:400, borderRadius:'50%', background:'rgba(0,255,136,0.03)', filter:'blur(100px)' }} />
       </div>
 
+      {/* Navbar */}
       <Navbar
         navItems={navItems}
         theme={theme}
@@ -61,17 +87,33 @@ export default function AppShell({ theme, onToggleTheme }) {
         activeSection={activeSection}
       />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+      {/* Main content */}
+      <main style={{
+        position: 'relative',
+        zIndex: 1,
+        maxWidth: 1100,
+        margin: '0 auto',
+        padding: '1.5rem 1.5rem 5rem',
+      }}>
         <SectionErrorBoundary><HeroSection /></SectionErrorBoundary>
         <SectionErrorBoundary><AboutSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><TechStackSection /></SectionErrorBoundary>
         <SectionErrorBoundary><SkillsSection /></SectionErrorBoundary>
         <SectionErrorBoundary><ProjectsSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><CertificationsSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><GitHubSection /></SectionErrorBoundary>
         <SectionErrorBoundary><ContactSection /></SectionErrorBoundary>
       </main>
 
-      <footer className="border-t border-border/40 py-8 text-center">
-        <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground/50">
-          Designed &amp; built by Dinesh Karthik · {new Date().getFullYear()}
+      {/* Footer */}
+      <footer style={{
+        position: 'relative', zIndex: 1,
+        borderTop: '1px solid rgba(255,255,255,0.06)',
+        padding: '2rem',
+        textAlign: 'center',
+      }}>
+        <p style={{ fontSize:'0.72rem', color:'rgba(100,116,139,0.5)', textTransform:'uppercase', letterSpacing:'0.25em', margin:0 }}>
+          Designed & built by Dinesh Karthik · {new Date().getFullYear()}
         </p>
       </footer>
     </div>
