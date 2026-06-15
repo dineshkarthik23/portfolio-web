@@ -23,9 +23,12 @@ export function useTheme() {
 
   useEffect(() => {
     const isDark = theme === 'dark'
+    const root = document.documentElement
 
-    document.documentElement.classList.toggle('dark', isDark)
-    document.documentElement.style.colorScheme = theme
+    root.classList.toggle('dark', isDark)
+    root.classList.toggle('light', !isDark)
+    root.setAttribute('data-theme', theme)
+    root.style.colorScheme = theme
     window.localStorage.setItem(THEME_STORAGE_KEY, theme)
   }, [theme])
 
