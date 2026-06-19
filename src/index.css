@@ -4,9 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══════════════════════════════════════════════════════════════════
-   DESIGN TOKENS
-═══════════════════════════════════════════════════════════════════ */
+
 :root {
   --bg:           #0a0a0f;
   --surface:      #111118;
@@ -19,7 +17,7 @@
   --border:       rgba(255,255,255,0.08);
   --border-glow:  rgba(0,245,255,0.2);
 
-  /* Tailwind compat */
+  
   --background:          222 40% 4%;
   --foreground:          210 40% 93%;
   --muted:               222 35% 10%;
@@ -41,9 +39,7 @@
 }
 
 
-/* ═══════════════════════════════════════════════════════════════════
-   CUSTOM CURSOR
-═══════════════════════════════════════════════════════════════════ */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: auto; }
@@ -104,9 +100,7 @@ body:has(button:hover) .cursor-dot {
   box-shadow: 0 0 15px var(--purple), 0 0 30px var(--purple);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   SCROLLBAR
-═══════════════════════════════════════════════════════════════════ */
+
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.25); border-radius: 100px; }
@@ -117,16 +111,12 @@ body:has(button:hover) .cursor-dot {
 a { color: inherit; text-decoration: none; cursor: none; }
 button { font: inherit; cursor: none; }
 
-/* ═══════════════════════════════════════════════════════════════════
-   TAILWIND LAYER RESETS
-═══════════════════════════════════════════════════════════════════ */
+
 @layer base {
   * { border-color: hsl(var(--border) / 0.4); }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   NEON TEXT UTILITIES
-═══════════════════════════════════════════════════════════════════ */
+
 .text-gradient-cyan {
   background: linear-gradient(135deg, #00f5ff, #00b4d8);
   -webkit-background-clip: text;
@@ -155,9 +145,7 @@ button { font: inherit; cursor: none; }
   background-clip: text;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   GLASS PANELS
-═══════════════════════════════════════════════════════════════════ */
+
 .glass {
   background: rgba(17,17,24,0.75);
   backdrop-filter: blur(12px) saturate(1.5);
@@ -185,9 +173,7 @@ button { font: inherit; cursor: none; }
   border: 1px solid hsl(var(--border-tw) / 0.8);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   SCROLL FADE-UP
-═══════════════════════════════════════════════════════════════════ */
+
 .fade-up {
   opacity: 0;
   transform: translateY(32px);
@@ -205,9 +191,7 @@ button { font: inherit; cursor: none; }
 .fade-up-delay-4 { transition-delay: 0.4s; }
 .fade-up-delay-5 { transition-delay: 0.5s; }
 
-/* ═══════════════════════════════════════════════════════════════════
-   GLOW UTILITIES
-═══════════════════════════════════════════════════════════════════ */
+
 .glow-cyan   { box-shadow: 0 0 20px rgba(0,245,255,0.35); }
 .glow-purple { box-shadow: 0 0 20px rgba(124,58,237,0.35); }
 .glow-green  { box-shadow: 0 0 20px rgba(0,255,136,0.35); }
@@ -223,47 +207,45 @@ button { font: inherit; cursor: none; }
 .shadow-soft { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
 .shadow-neon { box-shadow: 0 0 40px rgba(0,245,255,0.08), 0 4px 24px rgba(0,0,0,0.5); }
 
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES
-═══════════════════════════════════════════════════════════════════ */
 
-/* Terminal blinking cursor */
+
+
 @keyframes terminal-blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
 }
 
-/* Available for hire pulse */
+
 @keyframes hire-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.5); }
   50%       { box-shadow: 0 0 0 6px rgba(0,255,136,0); }
 }
 
-/* Constellation node pulse */
+
 @keyframes constellation-pulse {
   0%, 100% { r: var(--r); opacity: 0.8; }
   50%       { r: calc(var(--r) * 1.15); opacity: 1; }
 }
 
-/* Floating */
+
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-10px); }
 }
 
-/* Pulse glow */
+
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 4px rgba(0,245,255,0.4); }
   50%       { box-shadow: 0 0 18px rgba(0,245,255,0.8), 0 0 40px rgba(0,245,255,0.3); }
 }
 
-/* Spin */
+
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 
-/* Scan line */
+
 @keyframes scan-line {
   0%   { transform: translateY(-100%); opacity: 0; }
   10%  { opacity: 0.4; }
@@ -271,13 +253,13 @@ button { font: inherit; cursor: none; }
   100% { transform: translateY(100vh); opacity: 0; }
 }
 
-/* Shimmer */
+
 @keyframes shimmer {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
-/* Rocket */
+
 @keyframes rocket-launch {
   0%   { transform: translateY(0) rotate(-45deg); opacity: 1; }
   60%  { transform: translateY(-60px) rotate(-45deg); opacity: 0; }
@@ -285,13 +267,13 @@ button { font: inherit; cursor: none; }
   100% { transform: translateY(0) rotate(-45deg); opacity: 1; }
 }
 
-/* Count-up */
+
 @keyframes count-up {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Particle drift */
+
 @keyframes particle-drift {
   0%   { transform: translateY(0) translateX(0); opacity: 0; }
   10%  { opacity: 0.6; }
@@ -299,21 +281,19 @@ button { font: inherit; cursor: none; }
   100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
 }
 
-/* Tag cloud orbit */
+
 @keyframes cloud-orbit {
   from { transform: rotateY(0deg); }
   to   { transform: rotateY(360deg); }
 }
 
-/* Stagger slide-in */
+
 @keyframes slide-in-up {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   ANIMATION CLASSES
-═══════════════════════════════════════════════════════════════════ */
+
 .animate-float      { animation: float-y 4s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
 .animate-spin-slow  { animation: spin-slow 8s linear infinite; }
@@ -324,9 +304,7 @@ button { font: inherit; cursor: none; }
 
 .slide-in-stagger { animation: slide-in-up 0.5s cubic-bezier(0.22,1,0.36,1) both; }
 
-/* ═══════════════════════════════════════════════════════════════════
-   HERO SCANLINE OVERLAY
-═══════════════════════════════════════════════════════════════════ */
+
 .hero-scanlines {
   background: repeating-linear-gradient(
     0deg,
@@ -346,9 +324,7 @@ button { font: inherit; cursor: none; }
   pointer-events: none;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   MISC UTILITIES (Tailwind compat)
-═══════════════════════════════════════════════════════════════════ */
+
 .bg-dot-grid {
   background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -364,18 +340,14 @@ button { font: inherit; cursor: none; }
 
 #root { min-height: 100vh; }
 
-/* ═══════════════════════════════════════════════════════════════════
-   NAVBAR OVERRIDE — pure dark
-═══════════════════════════════════════════════════════════════════ */
+
 .navbar-dark {
   background: rgba(10,10,15,0.85) !important;
   backdrop-filter: blur(20px) !important;
   border-bottom: 1px solid rgba(255,255,255,0.06) !important;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   PROGRESS BARS
-═══════════════════════════════════════════════════════════════════ */
+
 .progress-bar {
   height: 6px;
   border-radius: 99px;
