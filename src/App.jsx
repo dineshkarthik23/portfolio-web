@@ -1,6 +1,5 @@
 import { Component } from 'react'
 import AppShell from '@/components/AppShell'
-import { useTheme } from '@/hooks/useTheme'
 
 class RootErrorBoundary extends Component {
   constructor(props) {
@@ -45,15 +44,10 @@ class RootErrorBoundary extends Component {
   }
 }
 
-function AppInner() {
-  const { theme, toggleTheme } = useTheme()
-  return <AppShell theme={theme} onToggleTheme={toggleTheme} />
-}
-
 export default function App() {
   return (
     <RootErrorBoundary>
-      <AppInner />
+      <AppShell />
     </RootErrorBoundary>
   )
 }
