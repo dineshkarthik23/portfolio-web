@@ -52,7 +52,7 @@ class SectionErrorBoundary extends Component {
   }
 }
 
-export default function AppShell({ theme, onToggleTheme }) {
+export default function AppShell() {
   useSmoothScroll()
   useFadeUpObserver()
 
@@ -82,8 +82,6 @@ export default function AppShell({ theme, onToggleTheme }) {
       {/* Navbar */}
       <Navbar
         navItems={navItems}
-        theme={theme}
-        onToggleTheme={onToggleTheme}
         activeSection={activeSection}
       />
 

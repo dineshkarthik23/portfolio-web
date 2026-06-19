@@ -3,14 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Code2 } from 'lucide-react'
 
 import ScrollProgress from '@/components/ScrollProgress'
-import ThemeToggle from '@/components/ThemeToggle'
 import { getLenisInstance } from '@/utils/lenis'
 
 function cn(...classes) {
   return classes.filter(Boolean).join(' ')
 }
 
-export default function Navbar({ navItems, theme, onToggleTheme, activeSection }) {
+export default function Navbar({ navItems, activeSection }) {
   const [isOpen,      setIsOpen]      = useState(false)
   const [isScrolled,  setIsScrolled]  = useState(false)
   const [pendingSection, setPendingSection] = useState(null)
@@ -171,7 +170,6 @@ export default function Navbar({ navItems, theme, onToggleTheme, activeSection }
 
           {/* Right controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <button
               type="button"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
