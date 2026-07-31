@@ -34,12 +34,30 @@ function CertCard({ cert, index }) {
           <div style={{
             width:42, height:42,
             borderRadius:10,
-            background: `${cert.color}15`,
+            background: cert.logoUrl ? `${cert.color}10` : `${cert.color}15`,
             border: `1px solid ${cert.color}30`,
             display:'flex', alignItems:'center', justifyContent:'center',
-            fontSize:'1.25rem', flexShrink:0,
+            flexShrink:0,
+            padding: cert.logoUrl ? '7px' : 0,
+            fontSize:'1.25rem',
           }}>
-            {cert.icon}
+            {cert.logoUrl
+              ? (
+                <img
+                  src={cert.logoUrl}
+                  alt={cert.issuerShort}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    filter: cert.issuerShort === 'IBM'
+                      ? 'brightness(0) invert(1)'          /* white on dark bg */
+                      : 'brightness(1.1) saturate(1.1)',   /* natural Cisco blue */
+                  }}
+                />
+              )
+              : cert.icon
+            }
           </div>
           <div>
             <div style={{

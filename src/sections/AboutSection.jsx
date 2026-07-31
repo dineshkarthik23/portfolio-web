@@ -39,15 +39,6 @@ export default function AboutSection() {
             padding:'2rem',
             backdropFilter:'blur(12px)',
           }}>
-            <div style={{
-              width:52, height:52, borderRadius:14,
-              background:'linear-gradient(135deg,rgba(0,245,255,0.15),rgba(124,58,237,0.15))',
-              border:'1px solid rgba(0,245,255,0.2)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:'1.5rem', marginBottom:'1.25rem',
-            }}>
-              👨‍💻
-            </div>
             {aboutData.bio.map((para, i) => (
               <p key={i} style={{
                 margin: i < aboutData.bio.length - 1 ? '0 0 1rem' : 0,

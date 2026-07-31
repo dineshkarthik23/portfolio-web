@@ -32,18 +32,8 @@ function ProgressBar({ name, level, index }) {
 
   return (
     <div ref={ref} style={{ marginBottom: '1rem' }}>
-      <div style={{
-        display:'flex', justifyContent:'space-between', alignItems:'center',
-        marginBottom:'0.4rem',
-      }}>
+      <div style={{ marginBottom:'0.4rem' }}>
         <span style={{ fontSize:'0.875rem', fontWeight:600, color:'#e2e8f0' }}>{name}</span>
-        <span style={{
-          fontSize:'0.75rem', fontWeight:700,
-          fontFamily:"'IBM Plex Mono',monospace",
-          color:'#64748b',
-        }}>
-          {pct}%
-        </span>
       </div>
       <div style={{
         height:6, borderRadius:99,
