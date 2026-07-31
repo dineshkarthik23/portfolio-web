@@ -110,25 +110,29 @@ function TabbedGrid() {
                 : <span>{tech.icon}</span>
               }
             </div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#e2e8f0', marginBottom: '0.25rem' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#e2e8f0', marginBottom: '0.5rem' }}>
               {tech.name}
             </div>
-            <div style={{ fontSize: '0.65rem', color: tech.color, fontWeight: 700 }}>
-              {tech.proficiency}%
-            </div>
-            <div style={{
-              marginTop: '0.4rem',
-              height: 3,
-              borderRadius: 99,
-              background: 'rgba(255,255,255,0.08)',
-              overflow: 'hidden',
-            }}>
-              <div style={{
-                height: '100%',
-                width: `${tech.proficiency}%`,
-                background: `linear-gradient(90deg, ${tech.color}, #7c3aed)`,
-                borderRadius: 99,
-              }} />
+            {/* 5-segment proficiency dots — no numbers */}
+            <div style={{ display: 'flex', gap: 3, justifyContent: 'center' }}>
+              {Array.from({ length: 5 }).map((_, si) => {
+                const filled = si < Math.round(tech.proficiency / 20)
+                return (
+                  <div
+                    key={si}
+                    style={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: 2,
+                      background: filled
+                        ? tech.color
+                        : 'rgba(255,255,255,0.1)',
+                      boxShadow: filled ? `0 0 4px ${tech.color}80` : 'none',
+                      transition: 'background 0.2s',
+                    }}
+                  />
+                )
+              })}
             </div>
           </div>
         ))}

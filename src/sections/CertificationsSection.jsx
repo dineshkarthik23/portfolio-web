@@ -119,9 +119,6 @@ export default function CertificationsSection() {
           }}>
             Credentials & Achievements
           </h2>
-          <p style={{ color:'#64748b', marginTop:'0.75rem' }}>
-            Industry certifications from AWS, Meta, Google, IBM, and Cisco.
-          </p>
         </div>
 
         {/* Grid */}
