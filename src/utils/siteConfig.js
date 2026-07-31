@@ -34,9 +34,8 @@ export const heroData = {
   ctaSecondary: { label: 'Download Resume', href: '/resume.pdf', download: true },
   highlights: ['React', 'Node.js', 'TypeScript', 'Firebase', 'Docker', 'AWS'],
   stats: [
-    { label: 'Projects',      value: '10+' },
-    { label: 'Certifications', value: '2+' },
-    { label: 'Years Coding',   value: '3+' },
+    { label: 'Projects',    value: '10+' },
+    { label: 'Years Coding', value: '3+' },
   ],
 }
 
@@ -47,7 +46,7 @@ export const heroStats      = heroData.stats
 export const aboutData = {
   bio: [
     'I\'m Dinesh Karthik V, a B.Tech student in Computer & Communication Engineering at Amrita Vishwa Vidhyapeetham, Coimbatore (2027). I build apps and websites that solve real problems.',
-    'My interests span full-stack web development, embedded systems, machine learning, and cloud-native architectures. I\'m always exploring new technologies and working on projects that challenge me to think beyond the classroom.',
+    'My interests span full-stack web development, system design, machine learning, and cloud-native architectures. I\'m always exploring new technologies and working on projects that challenge me to think beyond the classroom.',
   ],
   personalityStats: [
     { label: 'Lines of Code Written',  value: '80K+',   icon: '💻' },
@@ -304,7 +303,8 @@ export const certificationsData = [
     color: '#1f70c1',
     bgColor: 'rgba(31, 112, 193, 0.08)',
     borderColor: 'rgba(31, 112, 193, 0.25)',
-    icon: '🏅',
+    icon: null,
+    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
   },
   {
     id: 'cert5',
@@ -316,7 +316,8 @@ export const certificationsData = [
     color: '#00a5de',
     bgColor: 'rgba(0, 165, 222, 0.08)',
     borderColor: 'rgba(0, 165, 222, 0.25)',
-    icon: '🌐',
+    icon: null,
+    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg',
   },
 ]
 
