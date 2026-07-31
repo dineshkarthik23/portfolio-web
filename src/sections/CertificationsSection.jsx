@@ -1,6 +1,56 @@
 import { certificationsData } from '@/utils/siteConfig'
 import { ExternalLink } from 'lucide-react'
 
+/* ── Brand logos ────────────────────────────────────────────────────
+   IBM:   /logos/ibm.svg  (accurate 13-stripe file, transparent bg)
+   Cisco: inline SVG component
+────────────────────────────────────────────────────────────────────── */
+function IBMLogo({ size = 32 }) {
+  return (
+    <img
+      src="/logos/ibm.svg"
+      alt="IBM"
+      width={size}
+      height={size}
+      style={{ objectFit: 'contain', display: 'block' }}
+    />
+  )
+}
+
+function CiscoLogo({ size = 32 }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 40"
+      width={size}
+      height={size * 0.4}
+      aria-label="Cisco"
+    >
+      <g fill="#00a5de">
+        <rect x="45" y="0"  width="10" height="10" rx="3"/>
+        <rect x="30" y="4"  width="9"  height="8"  rx="2.5"/>
+        <rect x="61" y="4"  width="9"  height="8"  rx="2.5"/>
+        <rect x="16" y="7"  width="8"  height="6"  rx="2"/>
+        <rect x="76" y="7"  width="8"  height="6"  rx="2"/>
+        <rect x="3"  y="10" width="7"  height="4"  rx="1.5"/>
+        <rect x="90" y="10" width="7"  height="4"  rx="1.5"/>
+        <text
+          x="50" y="38"
+          fontFamily="Arial,Helvetica,sans-serif"
+          fontSize="14" fontWeight="700"
+          textAnchor="middle" letterSpacing="2"
+          fill="#00a5de"
+        >CISCO</text>
+      </g>
+    </svg>
+  )
+}
+
+const LOGO_COMPONENTS = {
+  IBM:   IBMLogo,
+  Cisco: CiscoLogo,
+}
+
 function CertCard({ cert, index }) {
   return (
     <div
@@ -34,30 +84,19 @@ function CertCard({ cert, index }) {
           <div style={{
             width:42, height:42,
             borderRadius:10,
-            background: cert.logoUrl ? `${cert.color}10` : `${cert.color}15`,
+            background: `${cert.color}12`,
             border: `1px solid ${cert.color}30`,
             display:'flex', alignItems:'center', justifyContent:'center',
             flexShrink:0,
-            padding: cert.logoUrl ? '7px' : 0,
+            padding: '6px',
             fontSize:'1.25rem',
           }}>
-            {cert.logoUrl
-              ? (
-                <img
-                  src={cert.logoUrl}
-                  alt={cert.issuerShort}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    filter: cert.issuerShort === 'IBM'
-                      ? 'brightness(0) invert(1)'          /* white on dark bg */
-                      : 'brightness(1.1) saturate(1.1)',   /* natural Cisco blue */
-                  }}
-                />
-              )
-              : cert.icon
-            }
+            {(() => {
+              const Logo = LOGO_COMPONENTS[cert.issuerShort]
+              return Logo
+                ? <Logo size={30} />
+                : <span>{cert.icon}</span>
+            })()}
           </div>
           <div>
             <div style={{

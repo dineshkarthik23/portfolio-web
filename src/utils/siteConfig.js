@@ -304,7 +304,7 @@ export const certificationsData = [
     bgColor: 'rgba(31, 112, 193, 0.08)',
     borderColor: 'rgba(31, 112, 193, 0.25)',
     icon: null,
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
+    logoUrl: '/logos/ibm.svg',
   },
   {
     id: 'cert5',
@@ -317,7 +317,7 @@ export const certificationsData = [
     bgColor: 'rgba(0, 165, 222, 0.08)',
     borderColor: 'rgba(0, 165, 222, 0.25)',
     icon: null,
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg',
+    logoUrl: '/logos/cisco.svg',
   },
 ]
 
