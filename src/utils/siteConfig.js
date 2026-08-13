@@ -26,7 +26,7 @@ export const navItems = [
 export const heroData = {
   greeting: 'Hey there — I\'m',
   name: 'Dinesh Karthik',
-  roles: ['Full Stack Developer', 'App Developer', 'ML Engineer'],
+  roles: ['Software Developer', 'Problem Solver', 'Product Builder'],
   bio: 'Turning ideas into reliable digital products through thoughtful design, strong engineering, and continuous learning.',
   ctaPrimary:   { label: 'Contact Me',      href: '#contact' },
   ctaSecondary: { label: 'Download Resume', href: '/resume.pdf', download: true },
@@ -191,15 +191,15 @@ export const projects = [
     accentColor: 'cyan',
     year: '2025–26',
     caseStudy: {
-      problem: 'EV drivers lacked a unified app to find charging stations, check real-time availability, and plan long trips considering battery range limitations.',
-      solution: 'Built a Flutter app integrating Google Maps SDK for real-time station data, with Gemini AI generating optimised multi-stop trip plans based on vehicle range and current charge level.',
-      outcome: 'Reduced trip planning time by ~70% in user tests. Featured at college tech expo; 200+ beta users.',
+      problem: 'EV users often struggle to find suitable charging stations with real-time availability, causing range anxiety and inefficient trip planning.',
+      solution: 'Built a smart EV charging assistant that helps users discover nearby stations, compare options, and make better charging decisions through intelligent recommendations and route planning.',
+      outcome: 'Created a user-focused platform that simplifies EV charging discovery with location-based search, station insights, navigation support, and personalized charging suggestions.',
     },
   },
   {
     id: 2,
     featured: false,
-    title: 'ShowBookie — Movie Ticket Booking',
+    title: 'ShowBookie — Movie Ticket Booking System',
     description: 'Web-based ticket booking platform with interactive seat selection, secure payments, and RESTful API. Optimised relational DB schema supporting booking, cancellation, and instant rebooking.',
     tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'REST API'],
     github: 'https://github.com/dineshkarthik23/ShowBookie',
@@ -207,9 +207,9 @@ export const projects = [
     accentColor: 'purple',
     year: '2025',
     caseStudy: {
-      problem: 'Existing booking flows have poor seat-selection UX and slow confirmation due to unoptimised DB queries under concurrent load.',
-      solution: 'Built an interactive SVG seat map with real-time occupancy locking, and optimised MySQL schema with proper indexing + row-level locking.',
-      outcome: 'Sub-200ms API response times under 50 concurrent users. Zero double-booking incidents in 3 months of beta testing.',
+      problem: 'Traditional movie booking methods are time-consuming, while existing systems often lack flexible cancellation and rebooking experiences.',
+      solution: 'Developed a web-based ticket booking platform that allows users to browse movies, select seats, complete bookings, and easily cancel or rebook tickets without additional charges.',
+      outcome: 'Built a complete reservation workflow with secure authentication, structured data management, and improved user convenience through flexible booking operations.',
     },
   },
   {
@@ -224,9 +224,9 @@ export const projects = [
     accentColor: 'purple',
     year: '2026',
     caseStudy: {
-      problem: 'Users juggle 5+ productivity apps daily. No single app elegantly combines tasks, notes, expense tracking, and goal setting with offline support.',
-      solution: 'Unified data model in Firestore with conflict-free merging for offline edits, plus Hive local storage as the offline cache layer.',
-      outcome: 'Top project at Amrita annual showcase. 150+ active users. 4.8/5 rating in internal testing.',
+      problem: 'Managing daily tasks, ideas, finances, and long-term goals across multiple platforms can become fragmented, making it difficult to stay organized and maintain progress.',
+      solution: 'Built an all-in-one productivity application that brings task management, idea tracking, expense monitoring, and goal planning together with a unified experience and real-time synchronization.',
+      outcome: 'Created a centralized personal management platform that helps users organize their workflow, track progress, understand spending patterns, and turn ideas into actionable goals.',
     },
   },
   {
@@ -240,9 +240,9 @@ export const projects = [
     accentColor: 'cyan',
     year: 'Jan – Mar 2025',
     caseStudy: {
-      problem: 'Manual ECG reading is time-consuming and error-prone. Arrhythmia classes are heavily imbalanced making ML classification difficult.',
-      solution: 'Automated feature extraction pipeline for QRS, HRV, and RR-interval features, combined with SMOTE oversampling and hyperparameter-tuned SVM, KNN, and Random Forest classifiers.',
-      outcome: 'Achieved high F1-score across arrhythmia classes. Demonstrated improved detection accuracy over baseline models using only raw signal features.',
+      problem: 'Manual ECG analysis is time-consuming and difficult to scale, making automated detection of abnormal heart rhythms highly valuable.',
+      solution: 'Developed a machine learning-based system that processes ECG signals, extracts meaningful cardiac features, and classifies different arrhythmia patterns using multiple classification approaches.',
+      outcome: 'Created an automated pipeline capable of analyzing ECG signals and assisting faster identification of cardiac abnormalities through data-driven classification.',
     },
   },
   {
@@ -256,9 +256,9 @@ export const projects = [
     accentColor: 'green',
     year: 'Nov 2025 – Mar 2026',
     caseStudy: {
-      problem: 'Low-end vehicles lack affordable black-box solutions. Post-accident analysis is hindered by absence of telemetry data.',
-      solution: 'Designed a crash detection algorithm using accelerometer and gyroscope data to flag abnormal driving events. SD-card telemetry storage with automated cloud synchronisation via Adafruit IO.',
-      outcome: 'Sub-100ms crash detection latency. Full telemetry replay capability. Demonstrated reliable GPS logging at 1Hz update rate.',
+      problem: 'Low-end vehicles lack advanced safety monitoring systems, making accident analysis and driver behaviour tracking difficult.',
+      solution: 'Designed an IoT-based vehicle black box that captures driving parameters such as speed, acceleration, location, and vehicle conditions, while storing critical data during incidents.',
+      outcome: 'Successfully implemented a real-time accident monitoring system capable of detecting abnormal events, recording vehicle data, and supporting post-incident analysis.',
     },
   },
   {
@@ -272,16 +272,15 @@ export const projects = [
     accentColor: 'purple',
     year: '2025',
     caseStudy: {
-      problem: 'Accurate physiological stress detection requires robust feature engineering across multi-modal biosignal inputs with high inter-subject variability.',
-      solution: 'Developed an ANN classifier and ANFIS (Adaptive Neuro-Fuzzy Inference System) trained on WESAD dataset features extracted from ECG, EDA, and skin temperature signals.',
-      outcome: 'Improved classification robustness using preprocessing and ensemble strategies. Successfully distinguished baseline, stress, and amusement states.',
+      problem: 'Traditional stress assessment methods rely heavily on subjective evaluation and cannot provide continuous real-time monitoring.',
+      solution: 'Built a physiological stress classification system using wearable sensor data and intelligent models to identify different emotional states such as stress, meditation, and baseline conditions.',
+      outcome: 'Demonstrated the effectiveness of computational intelligence approaches for objective stress monitoring and real-time healthcare applications.',
     },
   },
 ]
 
 export const projectPlaceholders = projects
 
-// ── Certifications (IBM + Cisco only) ───────────────────────────────
 export const certificationsData = [
   {
     id: 'cert4',
