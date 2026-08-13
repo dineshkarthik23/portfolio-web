@@ -14,14 +14,12 @@ const DEVICON_WORDMARK = (name) =>
 
 // ── Navigation ──────────────────────────────────────────────────────
 export const navItems = [
-  { label: 'Home',           href: '#hero' },
-  { label: 'About',          href: '#about' },
-  { label: 'Tech Stack',     href: '#techstack' },
-  { label: 'Skills',         href: '#skills' },
-  { label: 'Projects',       href: '#projects' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'GitHub',         href: '#github' },
-  { label: 'Contact',        href: '#contact' },
+  { label: 'Home',        href: '#hero'        },
+  { label: 'About',       href: '#about'       },
+  { label: 'Work',        href: '#work'        },
+  { label: 'Skills',      href: '#skills'      },
+  { label: 'Credentials', href: '#credentials' },
+  { label: 'Contact',     href: '#contact'     },
 ]
 
 // ── Hero ────────────────────────────────────────────────────────────
@@ -45,8 +43,8 @@ export const heroStats      = heroData.stats
 // ── About ───────────────────────────────────────────────────────────
 export const aboutData = {
   bio: [
-    'I\'m Dinesh Karthik V, a B.Tech student in Computer & Communication Engineering at Amrita Vishwa Vidhyapeetham, Coimbatore (2027). I build apps and websites that solve real problems.',
-    'My interests span full-stack web development, system design, machine learning, and cloud-native architectures. I\'m always exploring new technologies and working on projects that challenge me to think beyond the classroom.',
+    'I\'m Dinesh Karthik V, a Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham who enjoys building software that creates real impact.',
+    'I love turning ideas into practical solutions — whether it\'s solving engineering challenges, designing useful applications, or exploring new ways to improve user experiences. I’m constantly learning, experimenting, and building projects that connect technology with real-world problems.',
   ],
   personalityStats: [
     { label: 'Lines of Code Written',  value: '80K+',   icon: '💻' },
@@ -77,13 +75,11 @@ export const techStackData = [
   { name: 'Express.js',  category: 'Backend',  proficiency: 85, iconUrl: DEVICON_PLAIN('express'), color: '#ffffff' },
   { name: 'Python',      category: 'Backend',  proficiency: 82, iconUrl: DEVICON('python'),        color: '#ffd43b' },
   { name: 'REST APIs',   category: 'Backend',  proficiency: 90, iconUrl: null,                     color: '#00f5ff', icon: '🔌' },
-  { name: 'Socket.io',   category: 'Backend',  proficiency: 78, iconUrl: DEVICON_PLAIN('socketio'), color: '#ffffff' },
 
-  // Database
-  { name: 'MongoDB',     category: 'Database', proficiency: 80, iconUrl: DEVICON('mongodb'),       color: '#47a248' },
-  { name: 'MySQL',       category: 'Database', proficiency: 78, iconUrl: DEVICON('mysql'),         color: '#00758f' },
-  { name: 'Firebase',    category: 'Database', proficiency: 85, iconUrl: DEVICON('firebase'),      color: '#ffca28' },
-  { name: 'Redis',       category: 'Database', proficiency: 70, iconUrl: DEVICON('redis'),         color: '#dc382d' },
+  // Database → folded into Backend
+  { name: 'MySQL',       category: 'Backend',  proficiency: 78, iconUrl: DEVICON('mysql'),         color: '#00758f' },
+  { name: 'Firebase',    category: 'Backend',  proficiency: 85, iconUrl: DEVICON('firebase'),      color: '#ffca28' },
+  { name: 'Redis',       category: 'Backend',  proficiency: 70, iconUrl: DEVICON('redis'),         color: '#dc382d' },
 
   // DevOps
   { name: 'Docker',      category: 'DevOps',   proficiency: 80, iconUrl: DEVICON('docker'),        color: '#2496ed' },

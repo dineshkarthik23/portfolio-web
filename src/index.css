@@ -50,12 +50,29 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
   font-feature-settings: 'liga' 1, 'calt' 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   cursor: none;
 }
+
+/* ── Global type scale ──────────────────────────────────────────── */
+section h2 {
+  font-size: 3.25rem;   /* ≈52px */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.6;
+  margin: 0;
+}
+
 
 @media (pointer: coarse) {
   body { cursor: auto; }
