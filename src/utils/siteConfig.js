@@ -258,7 +258,6 @@ export const projects = [
     caseStudy: {
       problem: 'Low-end vehicles lack affordable black-box solutions. Post-accident analysis is hindered by absence of telemetry data.',
       solution: 'Designed a crash detection algorithm using accelerometer and gyroscope data to flag abnormal driving events. SD-card telemetry storage with automated cloud synchronisation via Adafruit IO.',
-      architecture: 'ESP32 → MPU6050 (accel/gyro) + NEO-6M GPS + LM393 Hall Effect → SD card → Adafruit IO cloud sync → Real-time monitoring dashboard.',
       outcome: 'Sub-100ms crash detection latency. Full telemetry replay capability. Demonstrated reliable GPS logging at 1Hz update rate.',
     },
   },
@@ -275,7 +274,6 @@ export const projects = [
     caseStudy: {
       problem: 'Accurate physiological stress detection requires robust feature engineering across multi-modal biosignal inputs with high inter-subject variability.',
       solution: 'Developed an ANN classifier and ANFIS (Adaptive Neuro-Fuzzy Inference System) trained on WESAD dataset features extracted from ECG, EDA, and skin temperature signals.',
-      architecture: 'WESAD dataset → Signal preprocessing → Feature extraction (time/freq domain) → ANN + ANFIS classifiers → Cross-validation evaluation → MATLAB + Python pipeline.',
       outcome: 'Improved classification robustness using preprocessing and ensemble strategies. Successfully distinguished baseline, stress, and amusement states.',
     },
   },

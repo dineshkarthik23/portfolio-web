@@ -25,7 +25,6 @@ function CaseStudyModal({ project, accent, onClose }) {
   const sections = [
     { label: 'Problem',      text: cs.problem      },
     { label: 'Solution',     text: cs.solution     },
-    { label: 'Architecture', text: cs.architecture },
     { label: 'Outcome',      text: cs.outcome      },
   ]
 
@@ -50,9 +49,9 @@ function CaseStudyModal({ project, accent, onClose }) {
         style={{
           position: 'fixed', zIndex: 1001,
           /* Desktop: centered box; Mobile: full screen sheet */
-          top: 'clamp(0px, 5vh, 48px)',
+          top: '50%',
           left: '50%',
-          transform: 'translateX(-50%)',
+          transform: 'translate(-50%, -50%)',
           width: 'min(680px, 100vw)',
           maxHeight: 'calc(100vh - clamp(0px, 10vh, 96px))',
           display: 'flex',
@@ -62,7 +61,7 @@ function CaseStudyModal({ project, accent, onClose }) {
           borderRadius: 'clamp(0px, 2vw, 20px)',
           boxShadow: `0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px ${accent}15`,
           overflow: 'hidden',
-          animation: 'slide-in-up 0.28s cubic-bezier(0.22,1,0.36,1) both',
+          animation: 'case-study-in 0.28s cubic-bezier(0.22,1,0.36,1) both',
         }}
       >
         {/* Header */}
@@ -135,6 +134,11 @@ function CaseStudyModal({ project, accent, onClose }) {
       </div>
 
       <style>{`
+        @keyframes case-study-in {
+          from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)); }
+          to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
         @media (max-width: 600px) {
           [aria-label$="case study"] {
             top: 0 !important;
