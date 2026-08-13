@@ -180,7 +180,7 @@ function ProjectCard({ project, index }) {
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" style={{ padding:'5rem 0' }}>
+    <section id="work" style={{ padding:'5rem 0' }}>
       <div style={{ maxWidth:1000, margin:'0 auto', padding:'0 1.5rem' }}>
 
         {/* Heading */}
@@ -194,13 +194,14 @@ export default function ProjectsSection() {
             Work
           </span>
           <h2 style={{
-            fontSize:'clamp(1.75rem,4vw,2.75rem)', fontWeight:800, margin:0,
+            fontSize:'3.25rem', fontWeight:700, margin:'0.75rem 0 0',
             background:'linear-gradient(135deg,#00f5ff,#7c3aed)',
             WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text',
+            lineHeight:1.1,
           }}>
             Featured Projects
           </h2>
-          <p style={{ color:'#64748b', marginTop:'0.75rem' }}>
+          <p style={{ color:'#64748b', marginTop:'0.75rem', fontSize:'1.1875rem', lineHeight:1.6 }}>
             Real products shipped. Expand each card to read the full case study.
           </p>
         </div>

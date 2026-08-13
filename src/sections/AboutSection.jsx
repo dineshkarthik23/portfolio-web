@@ -1,130 +1,77 @@
 import { aboutData } from '@/utils/siteConfig'
 
+function SectionLabel({ children, color = '#00f5ff' }) {
+  return (
+    <span style={{
+      display: 'inline-block', padding: '0.3rem 1rem', borderRadius: 99,
+      background: `${color}14`, border: `1px solid ${color}33`,
+      color, fontSize: '0.75rem', fontWeight: 700,
+      letterSpacing: '0.15em', textTransform: 'uppercase',
+    }}>
+      {children}
+    </span>
+  )
+}
+
 export default function AboutSection() {
   return (
-    <section id="about" style={{ padding:'5rem 0' }}>
-      <div style={{ maxWidth:960, margin:'0 auto', padding:'0 1.5rem' }}>
+    <section id="about" style={{ padding: '5rem 0' }}>
+      <div style={{ maxWidth: 780, margin: '0 auto', padding: '0 1.5rem' }}>
 
         {/* Heading */}
-        <div className="fade-up" style={{ textAlign:'center', marginBottom:'3rem' }}>
-          <span style={{
-            display:'inline-block', padding:'0.3rem 1rem', borderRadius:99,
-            background:'rgba(0,245,255,0.08)', border:'1px solid rgba(0,245,255,0.2)',
-            color:'#00f5ff', fontSize:'0.75rem', fontWeight:700,
-            letterSpacing:'0.15em', textTransform:'uppercase', marginBottom:'1rem',
-          }}>
-            About Me
-          </span>
+        <div className="fade-up" style={{ marginBottom: '2.5rem' }}>
+          <SectionLabel>About Me</SectionLabel>
           <h2 style={{
-            fontSize:'clamp(1.75rem,4vw,2.75rem)', fontWeight:800, margin:0,
-            background:'linear-gradient(135deg,#00f5ff,#7c3aed)',
-            WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text',
+            fontSize: '3.25rem', fontWeight: 700, margin: '0.75rem 0 0',
+            background: 'linear-gradient(135deg,#00f5ff,#7c3aed)',
+            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            lineHeight: 1.1,
           }}>
             Crafting digital experiences
           </h2>
         </div>
 
-        {/* Bio + Avatar */}
-        <div className="fade-up fade-up-delay-1" style={{
-          display:'grid',
-          gridTemplateColumns:'1fr minmax(200px,260px)',
-          gap:'1.5rem',
-          marginBottom:'1.5rem',
-        }}>
-          {/* Bio */}
-          <div style={{
-            background:'rgba(17,17,24,0.8)',
-            border:'1px solid rgba(255,255,255,0.07)',
-            borderRadius:18,
-            padding:'2rem',
-            backdropFilter:'blur(12px)',
-          }}>
-            {aboutData.bio.map((para, i) => (
-              <p key={i} style={{
-                margin: i < aboutData.bio.length - 1 ? '0 0 1rem' : 0,
-                fontSize:'0.95rem', lineHeight:1.85, color:'#94a3b8',
-              }}>
-                {para}
-              </p>
-            ))}
-          </div>
-
-          {/* Avatar initials + info */}
-          <div style={{
-            background:'rgba(17,17,24,0.8)',
-            border:'1px solid rgba(255,255,255,0.07)',
-            borderRadius:18,
-            padding:'2rem',
-            backdropFilter:'blur(12px)',
-            display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'1.25rem',
-          }}>
-            {/* Avatar */}
-            <div style={{
-              width:96, height:96, borderRadius:'50%',
-              background:'linear-gradient(135deg,#00f5ff,#7c3aed)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:'2rem', fontWeight:900, color:'#0a0a0f',
-              boxShadow:'0 0 40px rgba(0,245,255,0.3)',
-              letterSpacing:'-0.02em',
+        {/* Bio */}
+        <div className="fade-up fade-up-delay-1" style={{ marginBottom: '2rem' }}>
+          {aboutData.bio.map((para, i) => (
+            <p key={i} style={{
+              margin: i < aboutData.bio.length - 1 ? '0 0 1.25rem' : 0,
+              fontSize: '1.1875rem', lineHeight: 1.6, color: '#94a3b8',
             }}>
-              DK
-            </div>
-            <div style={{ textAlign:'center' }}>
-              <div style={{ fontWeight:800, fontSize:'1.1rem', color:'#e2e8f0' }}>Dinesh Karthik V</div>
-              <div style={{ fontSize:'0.8rem', color:'#64748b', marginTop:4 }}>Full Stack Developer</div>
-              <div style={{
-                display:'inline-flex', alignItems:'center', gap:'0.4rem',
-                marginTop:'0.75rem',
-                padding:'0.3rem 0.75rem', borderRadius:99,
-                background:'rgba(0,255,136,0.08)', border:'1px solid rgba(0,255,136,0.2)',
-              }}>
-                <span style={{ width:6, height:6, borderRadius:'50%', background:'#00ff88', display:'inline-block', boxShadow:'0 0 6px #00ff88' }} />
-                <span style={{ color:'#00ff88', fontSize:'0.7rem', fontWeight:700 }}>Available</span>
-              </div>
-            </div>
-          </div>
+              {para}
+            </p>
+          ))}
         </div>
 
-        {/* Resume */}
-        <div className="fade-up fade-up-delay-3" style={{
-          display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'1rem',
-          background:'rgba(0,245,255,0.04)',
-          border:'1px solid rgba(0,245,255,0.15)',
-          borderRadius:16,
-          padding:'1.5rem 2rem',
-          backdropFilter:'blur(12px)',
+        {/* Inline resume row */}
+        <div className="fade-up fade-up-delay-2" style={{
+          display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap',
         }}>
-          <div>
-            <p style={{ margin:0, fontSize:'0.9rem', fontWeight:700, color:'#e2e8f0' }}>My Resume</p>
-            <p style={{ margin:'0.25rem 0 0', fontSize:'0.78rem', color:'#64748b' }}>
-              B.Tech · Computer & Communication Engineering · Amrita Vishwa Vidhyapeetham
-            </p>
-          </div>
-          <div style={{ display:'flex', gap:'0.75rem', flexShrink:0 }}>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+          <span style={{ fontSize: '0.875rem', color: '#64748b' }}>
+            B.Tech · Computer &amp; Communication Engineering · Amrita Vishwa Vidhyapeetham
+          </span>
+          <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
+            <a href="/resume.pdf" target="_blank" rel="noreferrer"
               style={{
-                display:'inline-flex', alignItems:'center', gap:'0.4rem',
-                padding:'0.5rem 1.25rem', borderRadius:99,
-                border:'1px solid rgba(0,245,255,0.25)',
-                background:'transparent', color:'#00f5ff',
-                fontSize:'0.825rem', fontWeight:600, cursor:'none',
+                display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
+                padding: '0.4rem 1rem', borderRadius: 99,
+                border: '1px solid rgba(0,245,255,0.25)',
+                color: '#00f5ff', fontSize: '0.825rem', fontWeight: 600,
+                textDecoration: 'none', transition: 'background 0.2s',
               }}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(0,245,255,0.08)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
             >
               👁 View
             </a>
-            <a
-              href="/resume.pdf"
-              download="Dinesh_Karthik_Resume.pdf"
+            <a href="/resume.pdf" download="Dinesh_Karthik_Resume.pdf"
               style={{
-                display:'inline-flex', alignItems:'center', gap:'0.4rem',
-                padding:'0.5rem 1.25rem', borderRadius:99,
-                background:'rgba(0,245,255,0.12)',
-                border:'1px solid rgba(0,245,255,0.25)',
-                color:'#00f5ff',
-                fontSize:'0.825rem', fontWeight:700, cursor:'none',
+                display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
+                padding: '0.4rem 1rem', borderRadius: 99,
+                background: 'rgba(0,245,255,0.12)',
+                border: '1px solid rgba(0,245,255,0.25)',
+                color: '#00f5ff', fontSize: '0.825rem', fontWeight: 700,
+                textDecoration: 'none',
               }}
             >
               ↓ Download
@@ -132,12 +79,6 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media(max-width:640px){
-          #about > div > div:nth-child(2) { grid-template-columns:1fr !important; }
-        }
-      `}</style>
     </section>
   )
 }

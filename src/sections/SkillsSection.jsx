@@ -1,136 +1,111 @@
-import { useEffect, useRef, useState } from 'react'
-import { skillGroups } from '@/utils/siteConfig'
+import { useState } from 'react'
+import { techStackData } from '@/utils/siteConfig'
 
-function ProgressBar({ name, level, index }) {
-  const ref  = useRef(null)
-  const [pct, setPct] = useState(0)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setPct(level), index * 80)
-          obs.disconnect()
-        }
-      },
-      { threshold: 0.3 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [level, index])
-
-  const gradients = [
-    'linear-gradient(90deg,#00f5ff,#7c3aed)',
-    'linear-gradient(90deg,#7c3aed,#00ff88)',
-    'linear-gradient(90deg,#00ff88,#00f5ff)',
-    'linear-gradient(90deg,#00f5ff,#ff6b6b)',
-    'linear-gradient(90deg,#ff6b6b,#7c3aed)',
-  ]
-  const grad = gradients[index % gradients.length]
-
-  return (
-    <div ref={ref} style={{ marginBottom: '1rem' }}>
-      <div style={{ marginBottom:'0.4rem' }}>
-        <span style={{ fontSize:'0.875rem', fontWeight:600, color:'#e2e8f0' }}>{name}</span>
-      </div>
-      <div style={{
-        height:6, borderRadius:99,
-        background:'rgba(255,255,255,0.06)',
-        overflow:'hidden',
-      }}>
-        <div style={{
-          height:'100%', borderRadius:99,
-          background: grad,
-          width:`${pct}%`,
-          transition:'width 1.2s cubic-bezier(0.22,1,0.36,1)',
-          boxShadow: pct > 0 ? `0 0 8px rgba(0,245,255,0.4)` : 'none',
-        }} />
-      </div>
-    </div>
-  )
-}
-
-function GroupCard({ group, groupIndex }) {
-  const icons = { Frontend:'⚛️', Backend:'🟢', DevOps:'🐳' }
-  const colors = { Frontend:'#00f5ff', Backend:'#00ff88', DevOps:'#7c3aed' }
-  const color = colors[group.title] || '#00f5ff'
-
-  return (
-    <div
-      className="fade-up"
-      style={{ animationDelay:`${groupIndex * 0.15}s` }}
-    >
-      <div style={{
-        background:'rgba(17,17,24,0.8)',
-        border:'1px solid rgba(255,255,255,0.07)',
-        borderTop:`3px solid ${color}`,
-        borderRadius:18,
-        padding:'1.75rem',
-        backdropFilter:'blur(12px)',
-        height:'100%',
-      }}>
-        {/* Header */}
-        <div style={{ display:'flex', alignItems:'center', gap:'0.75rem', marginBottom:'1.5rem' }}>
-          <div style={{
-            width:38, height:38, borderRadius:10,
-            background:`${color}15`, border:`1px solid ${color}25`,
-            display:'flex', alignItems:'center', justifyContent:'center',
-            fontSize:'1.1rem',
-          }}>
-            {icons[group.title] || '⚙️'}
-          </div>
-          <div>
-            <h3 style={{ margin:0, fontSize:'1rem', fontWeight:700, color:'#e2e8f0' }}>{group.title}</h3>
-            <p style={{ margin:0, fontSize:'0.72rem', color:'#64748b', marginTop:2 }}>{group.description}</p>
-          </div>
-        </div>
-
-        {/* Progress bars */}
-        {group.items.map((item, i) => (
-          <ProgressBar key={item.name} name={item.name} level={item.level} index={i} />
-        ))}
-      </div>
-    </div>
-  )
-}
+const CATS = ['All', 'Frontend', 'Backend', 'DevOps', 'Tools']
 
 export default function SkillsSection() {
+  const [cat, setCat] = useState('All')
+  const [key, setKey] = useState(0)
+
+  const filtered = cat === 'All'
+    ? techStackData
+    : techStackData.filter(t => t.category === cat)
+
+  const handleCat = (c) => { setCat(c); setKey(k => k + 1) }
+
   return (
-    <section id="skills" style={{ padding:'5rem 0' }}>
-      <div style={{ maxWidth:1000, margin:'0 auto', padding:'0 1.5rem' }}>
+    <section id="skills" style={{ padding: '5rem 0' }}>
+      <div style={{ maxWidth: 1000, margin: '0 auto', padding: '0 1.5rem' }}>
 
         {/* Heading */}
-        <div className="fade-up" style={{ textAlign:'center', marginBottom:'3rem' }}>
+        <div className="fade-up" style={{ marginBottom: '2.5rem' }}>
           <span style={{
-            display:'inline-block', padding:'0.3rem 1rem', borderRadius:99,
-            background:'rgba(0,245,255,0.08)', border:'1px solid rgba(0,245,255,0.2)',
-            color:'#00f5ff', fontSize:'0.75rem', fontWeight:700,
-            letterSpacing:'0.15em', textTransform:'uppercase', marginBottom:'1rem',
+            display: 'inline-block', padding: '0.3rem 1rem', borderRadius: 99,
+            background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.3)',
+            color: '#a78bfa', fontSize: '0.75rem', fontWeight: 700,
+            letterSpacing: '0.15em', textTransform: 'uppercase',
           }}>
-            Skills
+            Tech Stack
           </span>
           <h2 style={{
-            fontSize:'clamp(1.75rem,4vw,2.75rem)', fontWeight:800, margin:0,
-            background:'linear-gradient(135deg,#00f5ff,#7c3aed,#00ff88)',
-            WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text',
+            fontSize: '3.25rem', fontWeight: 700, margin: '0.75rem 0 0',
+            background: 'linear-gradient(135deg,#7c3aed,#00f5ff)',
+            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+            lineHeight: 1.1,
           }}>
-            Tools & Technologies
+            Tools I work with
           </h2>
-          <p style={{ color:'#64748b', marginTop:'0.75rem', maxWidth:480, margin:'0.75rem auto 0' }}>
-            My technical proficiency across frontend, backend, and DevOps stacks.
-          </p>
         </div>
 
-        {/* Skill groups */}
-        <div style={{
-          display:'grid',
-          gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',
-          gap:'1.25rem',
+        {/* Category filter tabs */}
+        <div className="fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
+          {CATS.map(c => (
+            <button
+              key={c}
+              onClick={() => handleCat(c)}
+              style={{
+                padding: '0.4rem 1.1rem',
+                borderRadius: 99,
+                border: cat === c ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                background: cat === c
+                  ? 'linear-gradient(135deg,#00f5ff,#7c3aed)'
+                  : 'rgba(255,255,255,0.04)',
+                color: cat === c ? '#0a0a0f' : '#94a3b8',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div key={key} style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
+          gap: '0.75rem',
         }}>
-          {skillGroups.map((group, i) => (
-            <GroupCard key={group.title} group={group} groupIndex={i} />
+          {filtered.map((tech, i) => (
+            <div
+              key={tech.name}
+              className="slide-in-stagger"
+              style={{
+                animationDelay: `${i * 0.04}s`,
+                background: 'rgba(255,255,255,0.03)',
+                border: `1px solid ${tech.color}25`,
+                borderRadius: 14,
+                padding: '1rem',
+                textAlign: 'center',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                cursor: 'default',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.transform = 'translateY(-4px)'
+                e.currentTarget.style.boxShadow = `0 8px 24px ${tech.color}30`
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.transform = ''
+                e.currentTarget.style.boxShadow = ''
+              }}
+            >
+              {/* Icon */}
+              <div style={{ fontSize: '1.8rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: 36 }}>
+                {tech.iconUrl
+                  ? <img src={tech.iconUrl} alt={tech.name}
+                      style={{ width: 32, height: 32, objectFit: 'contain', filter: tech.color === '#ffffff' ? 'brightness(0) invert(1)' : 'none' }}
+                      loading="lazy" />
+                  : <span>{tech.icon}</span>
+                }
+              </div>
+
+              {/* Name */}
+              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#e2e8f0' }}>
+                {tech.name}
+              </div>
+            </div>
           ))}
         </div>
       </div>
