@@ -27,7 +27,7 @@ export const heroData = {
   greeting: 'Hey there — I\'m',
   name: 'Dinesh Karthik',
   roles: ['Full Stack Developer', 'App Developer', 'ML Engineer'],
-  bio: 'I craft blazing-fast web applications with clean architecture and delightful user experiences. Passionate about React, Node.js, and building products that scale.',
+  bio: 'Turning ideas into reliable digital products through thoughtful design, strong engineering, and continuous learning.',
   ctaPrimary:   { label: 'Contact Me',      href: '#contact' },
   ctaSecondary: { label: 'Download Resume', href: '/resume.pdf', download: true },
   highlights: ['React', 'Node.js', 'TypeScript', 'Firebase', 'Docker', 'AWS'],
@@ -66,13 +66,13 @@ export const techStackData = [
   { name: 'React',       category: 'Frontend', proficiency: 92, iconUrl: DEVICON('react'),          color: '#61dafb' },
   { name: 'TypeScript',  category: 'Frontend', proficiency: 85, iconUrl: DEVICON('typescript'),     color: '#3178c6' },
   { name: 'Next.js',     category: 'Frontend', proficiency: 80, iconUrl: DEVICON_PLAIN('nextjs'),   color: '#ffffff' },
-  { name: 'Tailwind',    category: 'Frontend', proficiency: 88, iconUrl: DEVICON_PLAIN('tailwindcss'), color: '#38bdf8' },
+  { name: 'Tailwind',    category: 'Frontend', proficiency: 88, iconUrl: 'https://cdn.simpleicons.org/tailwindcss/38bdf8', color: '#38bdf8' },
   { name: 'Flutter',     category: 'Frontend', proficiency: 82, iconUrl: DEVICON('flutter'),        color: '#54c5f8' },
   { name: 'JavaScript',  category: 'Frontend', proficiency: 90, iconUrl: DEVICON('javascript'),     color: '#f7df1e' },
 
   // Backend
   { name: 'Node.js',     category: 'Backend',  proficiency: 88, iconUrl: DEVICON('nodejs'),        color: '#68a063' },
-  { name: 'Express.js',  category: 'Backend',  proficiency: 85, iconUrl: DEVICON_PLAIN('express'), color: '#ffffff' },
+  { name: 'Express.js',  category: 'Backend',  proficiency: 85, iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', color: '#ffffff' },
   { name: 'Python',      category: 'Backend',  proficiency: 82, iconUrl: DEVICON('python'),        color: '#ffd43b' },
   { name: 'REST APIs',   category: 'Backend',  proficiency: 90, iconUrl: null,                     color: '#00f5ff', icon: '🔌' },
 
@@ -83,9 +83,9 @@ export const techStackData = [
 
   // DevOps
   { name: 'Docker',      category: 'DevOps',   proficiency: 80, iconUrl: DEVICON('docker'),        color: '#2496ed' },
-  { name: 'AWS',         category: 'DevOps',   proficiency: 72, iconUrl: DEVICON_PLAIN('amazonwebservices'), color: '#ff9900' },
+  { name: 'AWS',         category: 'DevOps',   proficiency: 72, iconUrl: 'https://cdn.simpleicons.org/amazonwebservices/ff9900', color: '#ff9900' },
   { name: 'GitHub CI',   category: 'DevOps',   proficiency: 78, iconUrl: DEVICON('github'),        color: '#ffffff' },
-  { name: 'Vercel',      category: 'DevOps',   proficiency: 88, iconUrl: DEVICON_PLAIN('vercel'),  color: '#ffffff' },
+  { name: 'Vercel',      category: 'DevOps',   proficiency: 88, iconUrl: 'https://cdn.simpleicons.org/vercel/ffffff', color: '#ffffff' },
 
   // Tools
   { name: 'Git',         category: 'Tools',    proficiency: 90, iconUrl: DEVICON('git'),           color: '#f05032' },
@@ -193,7 +193,6 @@ export const projects = [
     caseStudy: {
       problem: 'EV drivers lacked a unified app to find charging stations, check real-time availability, and plan long trips considering battery range limitations.',
       solution: 'Built a Flutter app integrating Google Maps SDK for real-time station data, with Gemini AI generating optimised multi-stop trip plans based on vehicle range and current charge level.',
-      architecture: 'Flutter + Dart → Firebase Firestore → Google Maps Places API → Gemini AI REST → Cloud Functions for background sync.',
       outcome: 'Reduced trip planning time by ~70% in user tests. Featured at college tech expo; 200+ beta users.',
     },
   },
@@ -210,7 +209,6 @@ export const projects = [
     caseStudy: {
       problem: 'Existing booking flows have poor seat-selection UX and slow confirmation due to unoptimised DB queries under concurrent load.',
       solution: 'Built an interactive SVG seat map with real-time occupancy locking, and optimised MySQL schema with proper indexing + row-level locking.',
-      architecture: 'React SPA → Express.js REST API → MySQL → JWT auth → Vercel + Railway.',
       outcome: 'Sub-200ms API response times under 50 concurrent users. Zero double-booking incidents in 3 months of beta testing.',
     },
   },
@@ -228,7 +226,6 @@ export const projects = [
     caseStudy: {
       problem: 'Users juggle 5+ productivity apps daily. No single app elegantly combines tasks, notes, expense tracking, and goal setting with offline support.',
       solution: 'Unified data model in Firestore with conflict-free merging for offline edits, plus Hive local storage as the offline cache layer.',
-      architecture: 'Flutter + Riverpod → Hive (offline cache) → Firestore → Firebase Auth → Cloud Functions.',
       outcome: 'Top project at Amrita annual showcase. 150+ active users. 4.8/5 rating in internal testing.',
     },
   },
@@ -245,7 +242,6 @@ export const projects = [
     caseStudy: {
       problem: 'Manual ECG reading is time-consuming and error-prone. Arrhythmia classes are heavily imbalanced making ML classification difficult.',
       solution: 'Automated feature extraction pipeline for QRS, HRV, and RR-interval features, combined with SMOTE oversampling and hyperparameter-tuned SVM, KNN, and Random Forest classifiers.',
-      architecture: 'Raw ECG CSV → Signal filtering → Feature extraction (QRS/HRV/RR) → SMOTE resampling → Scikit-learn classifier ensemble → Evaluation metrics.',
       outcome: 'Achieved high F1-score across arrhythmia classes. Demonstrated improved detection accuracy over baseline models using only raw signal features.',
     },
   },

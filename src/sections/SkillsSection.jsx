@@ -95,7 +95,12 @@ export default function SkillsSection() {
               <div style={{ fontSize: '1.8rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: 36 }}>
                 {tech.iconUrl
                   ? <img src={tech.iconUrl} alt={tech.name}
-                      style={{ width: 32, height: 32, objectFit: 'contain', filter: tech.color === '#ffffff' ? 'brightness(0) invert(1)' : 'none' }}
+                      style={{
+                        width: 32, height: 32, objectFit: 'contain',
+                        filter: tech.color === '#ffffff' && !tech.iconUrl.includes('simpleicons')
+                          ? 'brightness(0) invert(1)'
+                          : 'none',
+                      }}
                       loading="lazy" />
                   : <span>{tech.icon}</span>
                 }
