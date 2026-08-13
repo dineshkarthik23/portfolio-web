@@ -7,14 +7,12 @@ import { useFadeUpObserver } from '@/hooks/useFadeUpObserver'
 import { navItems } from '@/utils/siteConfig'
 
 // ── Section imports ───────────────────────────────────────────────
-import HeroSection           from '@/sections/HeroSection'
-import AboutSection          from '@/sections/AboutSection'
-import TechStackSection      from '@/sections/TechStackSection'
-import SkillsSection         from '@/sections/SkillsSection'
-import ProjectsSection       from '@/sections/ProjectsSection'
-import CertificationsSection from '@/sections/CertificationsSection'
-import GitHubSection         from '@/sections/GitHubSection'
-import ContactSection        from '@/sections/ContactSection'
+import HeroSection          from '@/sections/HeroSection'
+import AboutSection         from '@/sections/AboutSection'
+import ProjectsSection      from '@/sections/ProjectsSection'
+import SkillsSection        from '@/sections/SkillsSection'
+import CredentialsSection   from '@/sections/CredentialsSection'
+import ContactSection       from '@/sections/ContactSection'
 
 // ── Per-section error boundary ────────────────────────────────────
 class SectionErrorBoundary extends Component {
@@ -69,7 +67,6 @@ export default function AppShell() {
       color: 'var(--text)',
       overflowX: 'clip',
     }}>
-      {/* Custom cursor */}
       <CustomCursor />
 
       {/* Fixed ambient blobs */}
@@ -79,13 +76,9 @@ export default function AppShell() {
         <div style={{ position:'absolute', bottom:'-5%', left:'30%', width:400, height:400, borderRadius:'50%', background:'rgba(0,255,136,0.03)', filter:'blur(100px)' }} />
       </div>
 
-      {/* Navbar */}
-      <Navbar
-        navItems={navItems}
-        activeSection={activeSection}
-      />
+      <Navbar navItems={navItems} activeSection={activeSection} />
 
-      {/* Main content */}
+      {/* Main content — Hero/About/Work/Skills/Contact */}
       <main style={{
         position: 'relative',
         zIndex: 1,
@@ -95,15 +88,12 @@ export default function AppShell() {
       }}>
         <SectionErrorBoundary><HeroSection /></SectionErrorBoundary>
         <SectionErrorBoundary><AboutSection /></SectionErrorBoundary>
-        <SectionErrorBoundary><TechStackSection /></SectionErrorBoundary>
-        <SectionErrorBoundary><SkillsSection /></SectionErrorBoundary>
         <SectionErrorBoundary><ProjectsSection /></SectionErrorBoundary>
-        <SectionErrorBoundary><CertificationsSection /></SectionErrorBoundary>
-        <SectionErrorBoundary><GitHubSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><SkillsSection /></SectionErrorBoundary>
+        <SectionErrorBoundary><CredentialsSection /></SectionErrorBoundary>
         <SectionErrorBoundary><ContactSection /></SectionErrorBoundary>
       </main>
 
-      {/* Footer */}
       <footer style={{
         position: 'relative', zIndex: 1,
         borderTop: '1px solid rgba(255,255,255,0.06)',
@@ -111,7 +101,7 @@ export default function AppShell() {
         textAlign: 'center',
       }}>
         <p style={{ fontSize:'0.72rem', color:'rgba(100,116,139,0.5)', textTransform:'uppercase', letterSpacing:'0.25em', margin:0 }}>
-          Designed & built by Dinesh Karthik · {new Date().getFullYear()}
+          Designed &amp; built by Dinesh Karthik · {new Date().getFullYear()}
         </p>
       </footer>
     </div>
