@@ -83,7 +83,7 @@ export const techStackData = [
 
   // DevOps
   { name: 'Docker',      category: 'DevOps',   proficiency: 80, iconUrl: DEVICON('docker'),        color: '#2496ed' },
-  { name: 'AWS',         category: 'DevOps',   proficiency: 72, iconUrl: 'https://cdn.simpleicons.org/amazonwebservices/ff9900', color: '#ff9900' },
+  { name: 'AWS',         category: 'DevOps',   proficiency: 72, iconUrl: 'https://api.iconify.design/logos:aws.svg', color: '#ff9900' },
   { name: 'GitHub CI',   category: 'DevOps',   proficiency: 78, iconUrl: DEVICON('github'),        color: '#ffffff' },
   { name: 'Vercel',      category: 'DevOps',   proficiency: 88, iconUrl: 'https://cdn.simpleicons.org/vercel/ffffff', color: '#ffffff' },
 
