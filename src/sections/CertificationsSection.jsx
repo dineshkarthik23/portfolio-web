@@ -2,13 +2,13 @@ import { certificationsData } from '@/utils/siteConfig'
 import { ExternalLink } from 'lucide-react'
 
 /* ── Brand logos ────────────────────────────────────────────────────
-   IBM:   /logos/ibm.svg  (accurate 13-stripe file, transparent bg)
+   IBM:   fetched IBM brand SVG
    Cisco: inline SVG component
 ────────────────────────────────────────────────────────────────────── */
 function IBMLogo({ size = 32 }) {
   return (
     <img
-      src="/logos/ibm.svg"
+      src="https://api.iconify.design/logos:ibm.svg"
       alt="IBM"
       width={size}
       height={size}

@@ -6,7 +6,7 @@ import { certificationsData } from '@/utils/siteConfig'
 function IBMLogo({ size = 26 }) {
   return (
     <img
-      src="/logos/ibm.svg"
+      src="https://api.iconify.design/logos:ibm.svg"
       alt="IBM"
       width={size}
       height={size}

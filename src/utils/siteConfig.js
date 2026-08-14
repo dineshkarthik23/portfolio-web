@@ -285,7 +285,7 @@ export const certificationsData = [
     bgColor: 'rgba(31, 112, 193, 0.08)',
     borderColor: 'rgba(31, 112, 193, 0.25)',
     icon: null,
-    logoUrl: '/logos/ibm.svg',
+    logoUrl: 'https://api.iconify.design/logos:ibm.svg',
   },
   {
     id: 'cert5',
