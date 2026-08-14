@@ -37,7 +37,7 @@ const S = {
 }
 
 const VIEWS = ['Grid', 'Cloud', 'Constellation', 'Terminal']
-const CATS  = ['All', 'Frontend', 'Backend', 'Database', 'DevOps', 'Tools']
+const CATS  = ['All', 'Backend', 'Frontend', 'Database', 'DevOps', 'Cloud', 'Tools']
 
 /* ════════════════════════════════════════════════════════════════════
    VIEW 1 — TABBED GRID

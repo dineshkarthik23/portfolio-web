@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { techStackData } from '@/utils/siteConfig'
 
-const CATS = ['All', 'Frontend', 'Backend', 'DevOps', 'Tools']
+const CATS = ['All', 'Backend', 'Frontend', 'Database', 'DevOps', 'Cloud', 'Tools']
 
 export default function SkillsSection() {
   const [cat, setCat] = useState('All')
