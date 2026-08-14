@@ -65,7 +65,7 @@ export const techStackData = [
   // Backend
   { name: 'Node.js',       category: 'Backend',  proficiency: 88, iconUrl: DEVICON('nodejs'),     color: '#68a063' },
   { name: 'Express.js',    category: 'Backend',  proficiency: 85, iconUrl: DEVICON('express'),    color: '#ffffff' },
-  { name: 'REST APIs',     category: 'Backend',  proficiency: 90, iconUrl: null,                  color: '#00f5ff', icon: '🔌' },
+  { name: 'REST APIs',     category: 'Backend',  proficiency: 90, iconUrl: 'https://cdn.simpleicons.org/swagger/85ea2d', color: '#85ea2d' },
 
   // Frontend
   { name: 'React.js',      category: 'Frontend', proficiency: 92, iconUrl: DEVICON('react'),     color: '#61dafb' },
