@@ -60,55 +60,47 @@ export const aboutData = {
 }
 
 // ── Tech Stack ──────────────────────────────────────────────────────
-// Icons: devicon SVG URLs (official logos)
+// Icons: devicon and brand SVG URLs
 export const techStackData = [
-  // Frontend
-  { name: 'React',       category: 'Frontend', proficiency: 92, iconUrl: DEVICON('react'),          color: '#61dafb' },
-  { name: 'TypeScript',  category: 'Frontend', proficiency: 85, iconUrl: DEVICON('typescript'),     color: '#3178c6' },
-  { name: 'Next.js',     category: 'Frontend', proficiency: 80, iconUrl: DEVICON_PLAIN('nextjs'),   color: '#ffffff' },
-  { name: 'Tailwind',    category: 'Frontend', proficiency: 88, iconUrl: 'https://cdn.simpleicons.org/tailwindcss/38bdf8', color: '#38bdf8' },
-  { name: 'Flutter',     category: 'Frontend', proficiency: 82, iconUrl: DEVICON('flutter'),        color: '#54c5f8' },
-  { name: 'JavaScript',  category: 'Frontend', proficiency: 90, iconUrl: DEVICON('javascript'),     color: '#f7df1e' },
-
   // Backend
-  { name: 'Node.js',     category: 'Backend',  proficiency: 88, iconUrl: DEVICON('nodejs'),        color: '#68a063' },
-  { name: 'Express.js',  category: 'Backend',  proficiency: 85, iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', color: '#ffffff' },
-  { name: 'Python',      category: 'Backend',  proficiency: 82, iconUrl: DEVICON('python'),        color: '#ffd43b' },
-  { name: 'REST APIs',   category: 'Backend',  proficiency: 90, iconUrl: null,                     color: '#00f5ff', icon: '🔌' },
+  { name: 'Node.js',       category: 'Backend',  proficiency: 88, iconUrl: DEVICON('nodejs'),     color: '#68a063' },
+  { name: 'Express.js',    category: 'Backend',  proficiency: 85, iconUrl: DEVICON('express'),    color: '#ffffff' },
+  { name: 'REST APIs',     category: 'Backend',  proficiency: 90, iconUrl: null,                  color: '#00f5ff', icon: '🔌' },
 
-  // Database → folded into Backend
-  { name: 'MySQL',       category: 'Backend',  proficiency: 78, iconUrl: DEVICON('mysql'),         color: '#00758f' },
-  { name: 'Firebase',    category: 'Backend',  proficiency: 85, iconUrl: DEVICON('firebase'),      color: '#ffca28' },
-  { name: 'Redis',       category: 'Backend',  proficiency: 70, iconUrl: DEVICON('redis'),         color: '#dc382d' },
+  // Frontend
+  { name: 'React.js',      category: 'Frontend', proficiency: 92, iconUrl: DEVICON('react'),     color: '#61dafb' },
+  { name: 'HTML',          category: 'Frontend', proficiency: 90, iconUrl: DEVICON('html5'),     color: '#e34f26' },
+  { name: 'CSS3',          category: 'Frontend', proficiency: 88, iconUrl: DEVICON('css3'),      color: '#1572b6' },
+
+  // Database
+  { name: 'MySQL',         category: 'Database', proficiency: 78, iconUrl: DEVICON('mysql'),     color: '#00758f' },
+  { name: 'Redis',         category: 'Database', proficiency: 70, iconUrl: DEVICON('redis'),     color: '#dc382d' },
+  { name: 'Firestore',     category: 'Database', proficiency: 85, iconUrl: DEVICON('firebase'),  color: '#ffca28' },
 
   // DevOps
-  { name: 'Docker',      category: 'DevOps',   proficiency: 80, iconUrl: DEVICON('docker'),        color: '#2496ed' },
-  { name: 'AWS',         category: 'DevOps',   proficiency: 72, iconUrl: 'https://api.iconify.design/logos:aws.svg', color: '#ff9900' },
-  { name: 'GitHub CI',   category: 'DevOps',   proficiency: 78, iconUrl: DEVICON('github'),        color: '#ffffff' },
-  { name: 'Vercel',      category: 'DevOps',   proficiency: 88, iconUrl: 'https://cdn.simpleicons.org/vercel/ffffff', color: '#ffffff' },
+  { name: 'Docker',        category: 'DevOps',   proficiency: 80, iconUrl: DEVICON('docker'),    color: '#2496ed' },
+  { name: 'GitHub Actions', category: 'DevOps', proficiency: 78, iconUrl: 'https://api.iconify.design/logos:github-actions.svg', color: '#2088ff' },
+
+  // Cloud
+  { name: 'AWS EC2',       category: 'Cloud',    proficiency: 72, iconUrl: 'https://api.iconify.design/logos:aws-ec2.svg', color: '#ff9900' },
+  { name: 'AWS S3',        category: 'Cloud',    proficiency: 72, iconUrl: 'https://api.iconify.design/logos:aws-s3.svg',  color: '#ff9900' },
 
   // Tools
-  { name: 'Git',         category: 'Tools',    proficiency: 90, iconUrl: DEVICON('git'),           color: '#f05032' },
-  { name: 'VS Code',     category: 'Tools',    proficiency: 95, iconUrl: DEVICON('vscode'),        color: '#007acc' },
-  { name: 'Figma',       category: 'Tools',    proficiency: 75, iconUrl: DEVICON('figma'),         color: '#f24e1e' },
-  { name: 'Postman',     category: 'Tools',    proficiency: 88, iconUrl: DEVICON('postman'),       color: '#ff6c37' },
-  { name: 'Jupyter',     category: 'Tools',    proficiency: 78, iconUrl: DEVICON('jupyter'),       color: '#f37626' },
-  { name: 'MATLAB',      category: 'Tools',    proficiency: 65, iconUrl: DEVICON('matlab'),        color: '#e16737' },
-  { name: 'Arduino',     category: 'Tools',    proficiency: 70, iconUrl: DEVICON('arduino'),       color: '#00878a' },
+  { name: 'Git',           category: 'Tools',    proficiency: 90, iconUrl: DEVICON('git'),       color: '#f05032' },
+  { name: 'Postman',       category: 'Tools',    proficiency: 88, iconUrl: DEVICON('postman'),   color: '#ff6c37' },
+  { name: 'VS Code',       category: 'Tools',    proficiency: 95, iconUrl: DEVICON('vscode'),    color: '#007acc' },
+  { name: 'Jupyter',       category: 'Tools',    proficiency: 78, iconUrl: DEVICON('jupyter'),   color: '#f37626' },
+  { name: 'Linux',         category: 'Tools',    proficiency: 75, iconUrl: DEVICON('linux'),     color: '#fcc624' },
 ]
 
 // Constellation adjacency
 export const techAdjacency = [
-  ['React', 'TypeScript'], ['React', 'Next.js'], ['React', 'Tailwind'], ['React', 'JavaScript'],
-  ['Node.js', 'Express.js'], ['Node.js', 'Socket.io'], ['Node.js', 'REST APIs'],
-  ['Express.js', 'REST APIs'], ['Express.js', 'MongoDB'], ['Express.js', 'MySQL'],
-  ['TypeScript', 'Node.js'], ['Python', 'REST APIs'],
-  ['MongoDB', 'Firebase'],
-  ['Docker', 'AWS'], ['AWS', 'GitHub CI'],
-  ['Git', 'GitHub CI'], ['Git', 'VS Code'],
-  ['Next.js', 'Vercel'],
-  ['Flutter', 'Firebase'], ['Firebase', 'REST APIs'],
-  ['Arduino', 'Git'],
+  ['Node.js', 'Express.js'], ['Node.js', 'REST APIs'], ['Express.js', 'REST APIs'],
+  ['React.js', 'HTML'], ['React.js', 'CSS3'],
+  ['MySQL', 'Redis'], ['MySQL', 'Firestore'],
+  ['Docker', 'GitHub Actions'], ['GitHub Actions', 'AWS EC2'], ['GitHub Actions', 'AWS S3'],
+  ['Git', 'GitHub Actions'], ['Git', 'VS Code'], ['Postman', 'REST APIs'],
+  ['Linux', 'Docker'],
 ]
 
 // ── Skills (for SkillsSection) ──────────────────────────────────────
