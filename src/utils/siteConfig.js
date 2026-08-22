@@ -22,25 +22,18 @@ export const navItems = [
   { label: 'Contact',     href: '#contact'     },
 ]
 
-// ── Hero ────────────────────────────────────────────────────────────
 export const heroData = {
   greeting: 'Hey there — I\'m',
   name: 'Dinesh Karthik',
   roles: ['Software Developer', 'Problem Solver', 'Product Builder'],
   bio: 'Turning ideas into reliable digital products through thoughtful design, strong engineering, and continuous learning.',
   ctaPrimary:   { label: 'Contact Me',      href: '#contact' },
-  ctaSecondary: { label: 'Download Resume', href: '/resume.pdf', download: true },
-  highlights: ['React', 'Node.js', 'TypeScript', 'Firebase', 'Docker', 'AWS'],
-  stats: [
-    { label: 'Projects',    value: '10+' },
-    { label: 'Years Coding', value: '3+' },
-  ],
+  ctaSecondary: { label: 'Download Resume', href: '/resume.pdf', download: true }
 }
 
 export const heroHighlights = heroData.highlights
 export const heroStats      = heroData.stats
 
-// ── About ───────────────────────────────────────────────────────────
 export const aboutData = {
   bio: [
     'I\'m Dinesh Karthik V, a Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham who enjoys building software that creates real impact.',
@@ -59,8 +52,6 @@ export const aboutData = {
   ],
 }
 
-// ── Tech Stack ──────────────────────────────────────────────────────
-// Icons: devicon and brand SVG URLs
 export const techStackData = [
   // Backend
   { name: 'Node.js',       category: 'Backend',  proficiency: 88, iconUrl: DEVICON('nodejs'),     color: '#68a063' },
@@ -169,10 +160,26 @@ export const skillGroups = [
   },
 ]
 
-// ── Projects ─────────────────────────────────────────────────────────
 export const projects = [
   {
     id: 1,
+    featured: true,
+    title: 'CacheSphere — Interactive CDN Cache Simulator',
+    description: 'A concurrency-safe cache eviction simulator built in Go and React, comparing LRU, LFU, and FIFO policies through a live, interactive dashboard.',
+    tags: ['Go', 'React', 'TypeScript', 'REST API', 'Concurrency', 'System Design'],
+    github: 'https://github.com/dineshkarthik23/cdn-cache-sim',
+    demo: 'https://cachesphere.vercel.app/',
+    downloadUrl: null,
+    accentColor: 'teal',
+    year: '2026',
+    caseStudy: {
+      problem: 'CDNs and caching systems must decide what to keep and what to evict under limited space, and there is no single eviction strategy that performs best across all traffic patterns.',
+      solution: 'Built a concurrency-safe cache engine in Go implementing LRU (HashMap + doubly linked list, O(1) operations) and LFU (frequency-bucketed) eviction, exposed through a REST API with a weighted traffic generator, and visualized through a React dashboard for live simulation and side-by-side policy comparison.',
+      outcome: 'Created an interactive tool that turns abstract eviction tradeoffs into measurable, explainable results — validated with unit and race-condition tests and deployed with a live demo.',
+    },
+  },
+  {
+    id: 2,
     featured: true,
     title: 'ChargeIQ — EV Charging & Trip Planner',
     description: 'Real-time EV charging locator using Google Maps SDK and Places API with live station status, connector types, and distance-based sorting. Intelligent trip planner powered by Gemini AI.',
@@ -189,7 +196,7 @@ export const projects = [
     },
   },
   {
-    id: 2,
+    id: 3,
     featured: false,
     title: 'ShowBookie — Movie Ticket Booking System',
     description: 'Web-based ticket booking platform with interactive seat selection, secure payments, and RESTful API. Optimised relational DB schema supporting booking, cancellation, and instant rebooking.',
@@ -205,7 +212,7 @@ export const projects = [
     },
   },
   {
-    id: 3,
+    id: 4,
     featured: false,
     title: 'LifeOS — Personal Productivity Suite',
     description: 'High-performance productivity suite unifying tasks, notes, expenses, and goals. Firebase real-time sync with offline-first architecture. Premium dark-mode UI with budget analytics.',
@@ -222,7 +229,7 @@ export const projects = [
     },
   },
   {
-    id: 4,
+    id: 5,
     featured: false,
     title: 'ECG Arrhythmia Classification System',
     description: 'Automated pipeline for detecting cardiac arrhythmias from 12-lead ECG signals using feature extraction (QRS, HRV, RR intervals). Applied ML ensemble with SMOTE for class-imbalance handling.',
@@ -238,7 +245,7 @@ export const projects = [
     },
   },
   {
-    id: 5,
+    id: 6,
     featured: false,
     title: 'Automotive Drive Recorder for Low-End Vehicles',
     description: 'IoT-enabled vehicle black box using ESP32 to continuously log speed, acceleration, orientation, GPS location, brake, and indicator status. Crash detection via accelerometer & gyroscope data.',
@@ -252,23 +259,7 @@ export const projects = [
       solution: 'Designed an IoT-based vehicle black box that captures driving parameters such as speed, acceleration, location, and vehicle conditions, while storing critical data during incidents.',
       outcome: 'Successfully implemented a real-time accident monitoring system capable of detecting abnormal events, recording vehicle data, and supporting post-incident analysis.',
     },
-  },
-  {
-    id: 6,
-    featured: false,
-    title: 'Physiological Stress Detection System',
-    description: 'Multi-class stress classification system using physiological signals (ECG, EDA, TEMP) from the WESAD dataset. ANN and ANFIS models with feature engineering for improved accuracy.',
-    tags: ['Python', 'Scikit-learn', 'MATLAB', 'ANFIS', 'ANN'],
-    github: 'https://github.com/dineshkarthik23/stress-detection',
-    demo: null,
-    accentColor: 'purple',
-    year: '2025',
-    caseStudy: {
-      problem: 'Traditional stress assessment methods rely heavily on subjective evaluation and cannot provide continuous real-time monitoring.',
-      solution: 'Built a physiological stress classification system using wearable sensor data and intelligent models to identify different emotional states such as stress, meditation, and baseline conditions.',
-      outcome: 'Demonstrated the effectiveness of computational intelligence approaches for objective stress monitoring and real-time healthcare applications.',
-    },
-  },
+  }
 ]
 
 export const projectPlaceholders = projects
