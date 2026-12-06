@@ -135,7 +135,7 @@ export default function AppShell() {
               letterSpacing: '0.04em',
             }}
           >
-            © {new Date().getFullYear()} Dinesh Karthik V · Built with React &amp; Vite
+            © {new Date().getFullYear()} Dinesh Karthik V
           </p>
 
           <a
