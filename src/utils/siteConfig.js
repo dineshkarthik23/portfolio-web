@@ -46,8 +46,7 @@ export const aboutData = {
   ],
   stats: [
     { label: 'CGPA',       value: '7.49' },
-    { label: 'Projects',   value: '10+' },
-    { label: 'Certs',      value: '2' },
+    { label: 'Projects',   value: '5+' },
     { label: 'Graduating', value: '2027' },
   ],
 }
@@ -307,8 +306,7 @@ export const githubStats = {
 export const contactData = {
   heading: 'Let\'s build something together',
   subheading: 'Open to internships, collaborations, and interesting projects.',
-  email: 'dheenuumavenkat@gmail.com',
-  availability: 'Available for hire · IST timezone',
+  email: 'dheenuumavenkat@gmail.com'
 }
 
 export const contactLinks = [

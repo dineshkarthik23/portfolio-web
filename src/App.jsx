@@ -19,21 +19,34 @@ class RootErrorBoundary extends Component {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#0b0f1a',
-            color: '#94a3b8',
-            fontFamily: 'monospace',
+            backgroundColor: 'var(--bg-primary)',
+            color: 'var(--text-primary)',
+            fontFamily: 'var(--font-mono)',
             padding: '2rem',
             gap: '1rem',
             textAlign: 'center',
           }}
         >
-          <p style={{ fontSize: '1.25rem', color: '#f87171' }}>⚠ App failed to render</p>
-          <code style={{ fontSize: '0.8rem', color: '#64748b', maxWidth: 600 }}>
+          <p style={{ fontSize: '1.125rem', color: 'var(--danger)', margin: 0 }}>
+            Application failed to render
+          </p>
+          <code style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', maxWidth: 560 }}>
             {this.state.message}
           </code>
           <button
             onClick={() => window.location.reload()}
-            style={{ marginTop: '1rem', padding: '0.5rem 1.5rem', borderRadius: 999, border: '1px solid #334155', background: 'transparent', color: '#94a3b8', cursor: 'pointer' }}
+            style={{
+              marginTop: '0.5rem',
+              padding: '0.55rem 1.4rem',
+              borderRadius: 4,
+              border: '1px solid var(--border-strong)',
+              backgroundColor: 'var(--bg-elevated)',
+              color: 'var(--text-primary)',
+              cursor: 'pointer',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '0.875rem',
+              fontWeight: 500,
+            }}
           >
             Reload page
           </button>

@@ -1,31 +1,31 @@
 import { useState, useEffect, useCallback } from 'react'
-import { ExternalLink, Download, X } from 'lucide-react'
+import { ExternalLink, Download, X, ArrowUpRight } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import { projects } from '@/utils/siteConfig'
 
-const ACCENT = { cyan: '#00f5ff', purple: '#7c3aed', blue: '#3b82f6' }
-
 /* ── Case Study Modal ────────────────────────────────────────────── */
-function CaseStudyModal({ project, accent, onClose }) {
-  // Close on Escape
+function CaseStudyModal({ project, onClose }) {
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  // Lock body scroll while open
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [])
 
   const cs = project.caseStudy
   const sections = [
-    { label: 'Problem',      text: cs.problem      },
-    { label: 'Solution',     text: cs.solution     },
-    { label: 'Outcome',      text: cs.outcome      },
+    { label: '01 / Problem', text: cs.problem, bar: 'var(--accent-clay)' },
+    { label: '02 / Solution', text: cs.solution, bar: 'var(--accent-sage)' },
+    { label: '03 / Outcome', text: cs.outcome, bar: 'var(--text-primary)' },
   ]
 
   return (
@@ -34,10 +34,10 @@ function CaseStudyModal({ project, accent, onClose }) {
       <div
         onClick={onClose}
         style={{
-          position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'rgba(0,0,0,0.72)',
-          backdropFilter: 'blur(6px)',
-          WebkitBackdropFilter: 'blur(6px)',
+          position: 'fixed',
+          inset: 0,
+          zIndex: 1000,
+          backgroundColor: 'var(--modal-backdrop)',
         }}
       />
 
@@ -46,110 +46,180 @@ function CaseStudyModal({ project, accent, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
+        className="case-study-dialog"
         style={{
-          position: 'fixed', zIndex: 1001,
-          /* Desktop: centered box; Mobile: full screen sheet */
+          position: 'fixed',
+          zIndex: 1001,
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: 'min(680px, 100vw)',
-          maxHeight: 'calc(100vh - clamp(0px, 10vh, 96px))',
+          width: 'min(680px, calc(100vw - 2rem))',
+          maxHeight: 'calc(100vh - 3rem)',
           display: 'flex',
           flexDirection: 'column',
-          background: '#111118',
-          border: `1px solid ${accent}30`,
-          borderRadius: 'clamp(0px, 2vw, 20px)',
-          boxShadow: `0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px ${accent}15`,
+          backgroundColor: 'var(--bg-elevated)',
+          border: '1px solid var(--border-strong)',
+          borderRadius: 10,
+          boxShadow: 'var(--shadow-modal)',
           overflow: 'hidden',
-          animation: 'case-study-in 0.28s cubic-bezier(0.22,1,0.36,1) both',
         }}
       >
         {/* Header */}
-        <div style={{
-          display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-          padding: '1.5rem 1.75rem 1.25rem',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
-          flexShrink: 0,
-        }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            padding: '1.35rem 1.5rem',
+            backgroundColor: 'var(--bg-secondary)',
+            borderBottom: '1px solid var(--border-hairline)',
+            flexShrink: 0,
+          }}
+        >
           <div>
-            <div style={{
-              fontSize: '0.65rem', fontWeight: 700, color: accent,
-              letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.35rem',
-            }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.7rem',
+                fontWeight: 500,
+                color: 'var(--accent-clay-deep)',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                marginBottom: '0.35rem',
+              }}
+            >
               Case Study · {project.year}
             </div>
-            <h2 style={{
-              margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#e2e8f0', lineHeight: 1.3,
-            }}>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: '1.2rem',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                lineHeight: 1.3,
+                letterSpacing: '-0.015em',
+              }}
+            >
               {project.title}
-            </h2>
+            </h3>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close case study"
             style={{
-              flexShrink: 0, marginLeft: '1rem', marginTop: '0.1rem',
-              width: 34, height: 34,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: 8,
-              color: '#94a3b8',
+              flexShrink: 0,
+              marginLeft: '1rem',
+              width: 34,
+              height: 34,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'var(--bg-elevated)',
+              border: '1px solid var(--border-strong)',
+              borderRadius: 6,
+              color: 'var(--text-primary)',
               cursor: 'pointer',
-              transition: 'background 0.15s, color 0.15s',
+              transition: 'background-color 0.15s ease',
             }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.color = '#e2e8f0' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.color = '#94a3b8' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-primary)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-elevated)'
+            }}
           >
             <X size={16} />
           </button>
         </div>
 
         {/* Scrollable body */}
-        <div style={{
-          overflowY: 'auto',
-          padding: '1.5rem 1.75rem',
-          display: 'flex', flexDirection: 'column', gap: '1.5rem',
-          flex: 1,
-        }}>
-          {sections.map(({ label, text }) => (
-            <div key={label}>
-              <div style={{
-                fontSize: '0.7rem', fontWeight: 700,
-                color: accent,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
-                marginBottom: '0.4rem',
-              }}>
+        <div
+          style={{
+            overflowY: 'auto',
+            padding: '1.5rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1.35rem',
+            flex: 1,
+          }}
+        >
+          {sections.map(({ label, text, bar }) => (
+            <div
+              key={label}
+              style={{
+                borderLeft: `2px solid ${bar}`,
+                paddingLeft: '1rem',
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  fontWeight: 500,
+                  color: 'var(--text-secondary)',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  marginBottom: '0.35rem',
+                }}
+              >
                 {label}
               </div>
-              <p style={{
-                margin: 0, fontSize: '0.9rem', lineHeight: 1.75, color: '#94a3b8',
-              }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '0.9375rem',
+                  lineHeight: 1.7,
+                  color: 'var(--text-primary)',
+                }}
+              >
                 {text}
               </p>
             </div>
           ))}
+
+          {/* Tags inside modal */}
+          <div
+            style={{
+              paddingTop: '1rem',
+              borderTop: '1px solid var(--border-hairline)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+            }}
+          >
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                style={{
+                  padding: '0.2rem 0.55rem',
+                  borderRadius: 4,
+                  backgroundColor: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-hairline)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  color: 'var(--text-body-muted)',
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
       <style>{`
-        @keyframes case-study-in {
-          from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)); }
-          to { opacity: 1; transform: translate(-50%, -50%); }
-        }
-
         @media (max-width: 600px) {
-          [aria-label$="case study"] {
+          .case-study-dialog {
             top: 0 !important;
             left: 0 !important;
             transform: none !important;
             width: 100vw !important;
+            height: 100vh !important;
             max-height: 100vh !important;
             border-radius: 0 !important;
-            border-left: none !important;
-            border-right: none !important;
-            border-top: none !important;
+            border: none !important;
           }
         }
       `}</style>
@@ -159,126 +229,268 @@ function CaseStudyModal({ project, accent, onClose }) {
 
 /* ── Project Card ────────────────────────────────────────────────── */
 function ProjectCard({ project, index, onOpenCase }) {
-  const accent = ACCENT[project.accentColor] || '#00f5ff'
   const downloadFileName = project.downloadUrl?.split('/').pop()
+  const indexLabel = String(index + 1).padStart(2, '0')
 
   return (
-    <div className="fade-up" style={{ animationDelay: `${index * 0.12}s` }}>
-      <div style={{
-        background: 'rgba(17,17,24,0.85)',
-        border: '1px solid rgba(255,255,255,0.07)',
-        borderTop: `3px solid ${accent}`,
-        borderRadius: 18,
-        padding: '1.75rem',
-        backdropFilter: 'blur(12px)',
+    <article
+      className="fade-up"
+      style={{
+        animationDelay: `${index * 0.06}s`,
+        backgroundColor: 'var(--bg-elevated)',
+        border: '1px solid var(--border-hairline)',
+        borderRadius: 10,
+        padding: '1.65rem',
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
-        transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+        boxShadow: 'var(--shadow-subtle)',
+        transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease',
       }}
-        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 16px 48px ${accent}12` }}
-        onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '' }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = 'translateY(-3px)'
+        e.currentTarget.style.borderColor = 'var(--border-strong)'
+        e.currentTarget.style.boxShadow = 'var(--shadow-card-hover)'
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = ''
+        e.currentTarget.style.borderColor = 'var(--border-hairline)'
+        e.currentTarget.style.boxShadow = 'var(--shadow-subtle)'
+      }}
+    >
+      {/* Metadata Header Row */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.75rem',
+          paddingBottom: '0.85rem',
+          borderBottom: '1px solid var(--border-hairline)',
+        }}
       >
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem' }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, color: accent, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-              {project.year}
-            </div>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#e2e8f0', lineHeight: 1.4 }}>
-              {project.title}
-            </h3>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <span
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              color: project.featured ? 'var(--accent-sage-deep)' : 'var(--text-secondary)',
+            }}
+          >
+            {indexLabel}
+          </span>
+          <span style={{ color: 'var(--border-strong)' }}>/</span>
+          <span
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {project.year}
+          </span>
         </div>
 
-        {/* Description */}
-        <p style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.7, color: '#94a3b8', flex: 1 }}>
+        {project.featured && (
+          <span
+            style={{
+              padding: '0.18rem 0.55rem',
+              borderRadius: 4,
+              backgroundColor: 'var(--accent-clay-soft)',
+              border: '1px solid var(--border-hairline)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
+              fontWeight: 500,
+              color: 'var(--accent-clay-deep)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+            }}
+          >
+            Featured
+          </span>
+        )}
+      </div>
+
+      {/* Title & Description */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+        <h3
+          style={{
+            margin: 0,
+            fontSize: '1.125rem',
+            fontWeight: 600,
+            color: 'var(--text-primary)',
+            lineHeight: 1.35,
+            letterSpacing: '-0.015em',
+          }}
+        >
+          {project.title}
+        </h3>
+
+        <p
+          style={{
+            margin: 0,
+            fontSize: '0.9125rem',
+            lineHeight: 1.65,
+            color: 'var(--text-body-muted)',
+          }}
+        >
           {project.description}
         </p>
-
-        {/* Tags */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-          {project.tags.map(tag => (
-            <span key={tag} style={{
-              padding: '0.2rem 0.6rem', borderRadius: 99,
-              background: `${accent}10`, border: `1px solid ${accent}25`,
-              color: accent, fontSize: '0.68rem', fontWeight: 600,
-            }}>
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Links + Case Study button */}
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-              padding: '0.4rem 0.85rem', borderRadius: 99,
-              border: '1px solid rgba(255,255,255,0.1)',
-              background: 'rgba(255,255,255,0.04)',
-              color: '#94a3b8', fontSize: '0.75rem', fontWeight: 600,
-              transition: 'all 0.2s', textDecoration: 'none',
-            }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#e2e8f0'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#94a3b8'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)' }}
-            >
-              <FaGithub size={13} /> GitHub
-            </a>
-          )}
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-              padding: '0.4rem 0.85rem', borderRadius: 99,
-              background: `${accent}15`, border: `1px solid ${accent}30`,
-              color: accent, fontSize: '0.75rem', fontWeight: 600,
-              transition: 'background 0.2s', textDecoration: 'none',
-            }}
-              onMouseEnter={e => e.currentTarget.style.background = `${accent}28`}
-              onMouseLeave={e => e.currentTarget.style.background = `${accent}15`}
-            >
-              <ExternalLink size={13} /> Live Demo
-            </a>
-          )}
-          {project.downloadUrl && (
-            <a href={project.downloadUrl} download={downloadFileName} style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-              padding: '0.4rem 0.85rem', borderRadius: 99,
-              background: `${accent}15`, border: `1px solid ${accent}30`,
-              color: accent, fontSize: '0.75rem', fontWeight: 600,
-              transition: 'background 0.2s', textDecoration: 'none',
-            }}
-              onMouseEnter={e => e.currentTarget.style.background = `${accent}28`}
-              onMouseLeave={e => e.currentTarget.style.background = `${accent}15`}
-            >
-              <Download size={13} /> Download APK
-            </a>
-          )}
-
-          {/* Case Study → opens modal */}
-          {project.caseStudy && (
-            <button
-              onClick={() => onOpenCase(project)}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-                padding: '0.4rem 0.85rem', borderRadius: 99,
-                border: `1px solid ${accent}30`,
-                background: 'transparent',
-                color: accent, fontSize: '0.75rem', fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'background 0.2s',
-                marginLeft: 'auto',
-              }}
-              onMouseEnter={e => e.currentTarget.style.background = `${accent}10`}
-              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-            >
-              Case Study ↗
-            </button>
-          )}
-        </div>
       </div>
-    </div>
+
+      {/* Technology Tags */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            style={{
+              padding: '0.2rem 0.55rem',
+              borderRadius: 4,
+              backgroundColor: 'var(--bg-secondary)',
+              border: '1px solid var(--border-hairline)',
+              color: 'var(--text-primary)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.7rem',
+              fontWeight: 400,
+            }}
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {/* Actions */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
+          paddingTop: '0.85rem',
+          borderTop: '1px solid var(--border-hairline)',
+        }}
+      >
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.4rem 0.75rem',
+              borderRadius: 6,
+              border: '1px solid var(--border-strong)',
+              backgroundColor: 'var(--bg-primary)',
+              color: 'var(--text-primary)',
+              fontSize: '0.78rem',
+              fontWeight: 500,
+              transition: 'background-color 0.2s ease, border-color 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-primary)'
+            }}
+          >
+            <FaGithub size={13} /> GitHub
+          </a>
+        )}
+
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.4rem 0.75rem',
+              borderRadius: 6,
+              backgroundColor: 'var(--accent-sage-soft)',
+              border: '1px solid var(--border-hairline)',
+              color: 'var(--accent-sage-deep)',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              transition: 'background-color 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--accent-sage-soft)'
+            }}
+          >
+            <ExternalLink size={12} /> Live Demo
+          </a>
+        )}
+
+        {project.downloadUrl && (
+          <a
+            href={project.downloadUrl}
+            download={downloadFileName}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.4rem 0.75rem',
+              borderRadius: 6,
+              backgroundColor: 'var(--accent-sage-soft)',
+              border: '1px solid var(--border-hairline)',
+              color: 'var(--accent-sage-deep)',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              transition: 'background-color 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--accent-sage-soft)'
+            }}
+          >
+            <Download size={12} /> Download APK
+          </a>
+        )}
+
+        {project.caseStudy && (
+          <button
+            type="button"
+            onClick={() => onOpenCase(project)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              padding: '0.4rem 0.75rem',
+              borderRadius: 6,
+              border: '1px solid transparent',
+              backgroundColor: 'transparent',
+              color: 'var(--text-primary)',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              marginLeft: 'auto',
+              transition: 'background-color 0.2s ease, color 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+              e.currentTarget.style.color = 'var(--accent-sage-deep)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent'
+              e.currentTarget.style.color = 'var(--text-primary)'
+            }}
+          >
+            Case Study <ArrowUpRight size={13} />
+          </button>
+        )}
+      </div>
+    </article>
   )
 }
 
@@ -287,81 +499,112 @@ export default function ProjectsSection() {
   const [activeCase, setActiveCase] = useState(null)
   const closeCase = useCallback(() => setActiveCase(null), [])
 
-  const activeProject = activeCase ? projects.find(p => p.id === activeCase) : null
-  const activeAccent  = activeProject ? (ACCENT[activeProject.accentColor] || '#00f5ff') : '#00f5ff'
+  const activeProject = activeCase ? projects.find((p) => p.id === activeCase) : null
 
   return (
-    <section id="work" style={{ padding: '5rem 0' }}>
-      <div style={{ maxWidth: 1000, margin: '0 auto', padding: '0 1.5rem' }}>
+    <section
+      id="work"
+      className="scroll-mt-24 border-t border-hairline py-16 md:py-24"
+    >
+      {/* Asymmetric Editorial Section Header */}
+      <div className="fade-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="space-y-3">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+                color: 'var(--accent-clay-deep)',
+              }}
+            >
+              02
+            </span>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              Work
+            </span>
+          </div>
 
-        {/* Heading */}
-        <div className="fade-up" style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <span style={{
-            display: 'inline-block', padding: '0.3rem 1rem', borderRadius: 99,
-            background: 'rgba(0,245,255,0.08)', border: '1px solid rgba(0,245,255,0.2)',
-            color: '#00f5ff', fontSize: '0.75rem', fontWeight: 700,
-            letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem',
-          }}>
-            Work
-          </span>
-          <h2 style={{
-            fontSize: '3.25rem', fontWeight: 700, margin: '0.75rem 0 0',
-            background: 'linear-gradient(135deg,#00f5ff,#7c3aed)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            lineHeight: 1.1,
-          }}>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 'clamp(1.85rem, 3.6vw, 2.75rem)',
+              fontWeight: 600,
+              letterSpacing: '-0.025em',
+              lineHeight: 1.12,
+              color: 'var(--text-primary)',
+            }}
+          >
             Featured Projects
           </h2>
-          <p style={{ color: '#64748b', marginTop: '0.75rem', fontSize: '1.1875rem', lineHeight: 1.6 }}>
-            Real products shipped. Click "Case Study" on any card to read the full breakdown.
+
+          <p
+            style={{
+              margin: 0,
+              maxWidth: '52ch',
+              fontSize: '1rem',
+              lineHeight: 1.65,
+              color: 'var(--text-body-muted)',
+            }}
+          >
+            Real products shipped. Click &ldquo;Case Study&rdquo; on any card to read the full breakdown.
           </p>
         </div>
 
-        {/* Cards grid — never reflowed by expand */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '1.25rem',
-        }}>
-          {projects.map((p, i) => (
-            <ProjectCard
-              key={p.id}
-              project={p}
-              index={i}
-              onOpenCase={(proj) => setActiveCase(proj.id)}
-            />
-          ))}
-        </div>
-
-        {/* GitHub CTA */}
-        <div className="fade-up" style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-          <a
-            href="https://github.com/dineshkarthik23"
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-              padding: '0.65rem 1.75rem', borderRadius: 99,
-              border: '1px solid rgba(255,255,255,0.12)',
-              background: 'rgba(255,255,255,0.04)',
-              color: '#e2e8f0', fontWeight: 600, fontSize: '0.875rem',
-              transition: 'all 0.2s', textDecoration: 'none',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.transform = '' }}
-          >
-            <FaGithub size={16} /> View All on GitHub
-          </a>
-        </div>
+        <a
+          href="https://github.com/dineshkarthik23"
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.55rem 1.05rem',
+            borderRadius: 6,
+            border: '1px solid var(--border-strong)',
+            backgroundColor: 'var(--bg-elevated)',
+            color: 'var(--text-primary)',
+            fontSize: '0.84rem',
+            fontWeight: 500,
+            alignSelf: 'flex-start',
+            transition: 'background-color 0.2s ease, border-color 0.2s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'
+            e.currentTarget.style.borderColor = 'var(--accent-sage)'
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--bg-elevated)'
+            e.currentTarget.style.borderColor = 'var(--border-strong)'
+          }}
+        >
+          <FaGithub size={15} /> View All on GitHub <ArrowUpRight size={14} />
+        </a>
       </div>
 
-      {/* Modal — rendered outside grid, at top of section stacking context */}
+      {/* 2-Column Editorial Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {projects.map((p, i) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            index={i}
+            onOpenCase={(proj) => setActiveCase(proj.id)}
+          />
+        ))}
+      </div>
+
       {activeProject && (
-        <CaseStudyModal
-          project={activeProject}
-          accent={activeAccent}
-          onClose={closeCase}
-        />
+        <CaseStudyModal project={activeProject} onClose={closeCase} />
       )}
     </section>
   )
