@@ -142,7 +142,7 @@ export default function Navbar({ navItems, activeSection, theme = 'light', onTog
                   letterSpacing: '0.04em',
                 }}
               >
-                Portfolio
+              
               </span>
             </span>
           </a>

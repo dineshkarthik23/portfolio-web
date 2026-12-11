@@ -36,8 +36,8 @@ export const heroStats      = heroData.stats
 
 export const aboutData = {
   bio: [
-    'I\'m Dinesh Karthik V, a Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham who enjoys building software that creates real impact.',
-    'I love turning ideas into practical solutions — whether it\'s solving engineering challenges, designing useful applications, or exploring new ways to improve user experiences. I’m constantly learning, experimenting, and building projects that connect technology with real-world problems.',
+    'I\'m Dinesh Karthik V, a Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham.',
+    'I enjoy developing software, particularly backend systems and full-stack applications. I like understanding how things work, solving problems, and turning ideas into working products. I\'m currently exploring new technologies and improving my skills by building projects and learning through hands-on experience.',
   ],
   personalityStats: [
     { label: 'Lines of Code Written',  value: '80K+',   icon: '💻' },
@@ -45,7 +45,7 @@ export const aboutData = {
     { label: 'GitHub Contributions',   value: '...',    icon: '🐙', fetchLive: true },
   ],
   stats: [
-    { label: 'CGPA',       value: '7.49' },
+    { label: 'CGPA',       value: '7.64' },
     { label: 'Projects',   value: '5+' },
     { label: 'Graduating', value: '2027' },
   ],
@@ -270,25 +270,25 @@ export const certificationsData = [
     issuer: 'IBM',
     issuerShort: 'IBM',
     date: 'Jun 2025',
-    credentialUrl: 'https://www.coursera.org/learn/introduction-to-software-engineering',
+    credentialUrl: 'https://drive.google.com/file/d/1UDp-oGDtIwz34yONj0iAhNj8YXQ9fs6b/view?usp=sharing',
     color: '#1f70c1',
     bgColor: 'rgba(31, 112, 193, 0.08)',
     borderColor: 'rgba(31, 112, 193, 0.25)',
     icon: null,
-    logoUrl: 'https://api.iconify.design/logos:ibm.svg',
+    logoUrl: '/logos/ibm.svg',
   },
   {
     id: 'cert5',
-    title: 'Networking Basics',
-    issuer: 'Cisco',
-    issuerShort: 'Cisco',
+    title: 'NPTEL – Generative AI for Computer Vision (SWAYAM)',
+    issuer: 'NPTEL',
+    issuerShort: 'NPTEL',
     date: 'Apr 2026',
-    credentialUrl: 'https://www.netacad.com/',
+    credentialUrl: 'https://drive.google.com/file/d/1cO4-2_ijYI1f0g6CdMyWK-ubJmj5mPoX/view',
     color: '#00a5de',
     bgColor: 'rgba(0, 165, 222, 0.08)',
     borderColor: 'rgba(0, 165, 222, 0.25)',
     icon: null,
-    logoUrl: '/logos/cisco.svg',
+    logoUrl: '/logos/nptel.png',
   },
 ]
 

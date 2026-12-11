@@ -45,7 +45,7 @@ export default function AboutSection() {
               color: 'var(--text-primary)',
             }}
           >
-            Crafting digital experiences
+            Building software that solves practical problems.
           </h2>
 
           <div
@@ -65,7 +65,6 @@ export default function AboutSection() {
               color: 'var(--text-secondary)',
             }}
           >
-            B.Tech · Computer &amp; Communication Engineering · Amrita Vishwa Vidyapeetham
           </p>
 
           {/* Resume actions */}

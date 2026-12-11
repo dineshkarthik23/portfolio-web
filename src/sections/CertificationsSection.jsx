@@ -1,56 +1,6 @@
 import { certificationsData } from '@/utils/siteConfig'
 import { ExternalLink } from 'lucide-react'
 
-/* ── Brand logos ────────────────────────────────────────────────────
-   IBM:   fetched IBM brand SVG
-   Cisco: inline SVG component
-────────────────────────────────────────────────────────────────────── */
-function IBMLogo({ size = 32 }) {
-  return (
-    <img
-      src="https://api.iconify.design/logos:ibm.svg"
-      alt="IBM"
-      width={size}
-      height={size}
-      style={{ objectFit: 'contain', display: 'block' }}
-    />
-  )
-}
-
-function CiscoLogo({ size = 32 }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 40"
-      width={size}
-      height={size * 0.4}
-      aria-label="Cisco"
-    >
-      <g fill="#00a5de">
-        <rect x="45" y="0"  width="10" height="10" rx="3"/>
-        <rect x="30" y="4"  width="9"  height="8"  rx="2.5"/>
-        <rect x="61" y="4"  width="9"  height="8"  rx="2.5"/>
-        <rect x="16" y="7"  width="8"  height="6"  rx="2"/>
-        <rect x="76" y="7"  width="8"  height="6"  rx="2"/>
-        <rect x="3"  y="10" width="7"  height="4"  rx="1.5"/>
-        <rect x="90" y="10" width="7"  height="4"  rx="1.5"/>
-        <text
-          x="50" y="38"
-          fontFamily="Arial,Helvetica,sans-serif"
-          fontSize="14" fontWeight="700"
-          textAnchor="middle" letterSpacing="2"
-          fill="#00a5de"
-        >CISCO</text>
-      </g>
-    </svg>
-  )
-}
-
-const LOGO_COMPONENTS = {
-  IBM:   IBMLogo,
-  Cisco: CiscoLogo,
-}
-
 function CertCard({ cert, index }) {
   return (
     <div
@@ -91,12 +41,13 @@ function CertCard({ cert, index }) {
             padding: '6px',
             fontSize:'1.25rem',
           }}>
-            {(() => {
-              const Logo = LOGO_COMPONENTS[cert.issuerShort]
-              return Logo
-                ? <Logo size={30} />
-                : <span>{cert.icon}</span>
-            })()}
+            {cert.logoUrl
+              ? <img
+                  src={cert.logoUrl}
+                  alt={`${cert.issuer} logo`}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                />
+              : <span>{cert.icon}</span>}
           </div>
           <div>
             <div style={{

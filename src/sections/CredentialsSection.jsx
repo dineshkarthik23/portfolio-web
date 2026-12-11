@@ -2,55 +2,6 @@ import { useState, useEffect, useMemo } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { certificationsData } from '@/utils/siteConfig'
 
-/* ── Brand logos ─────────────────────────────────────────────────── */
-function IBMLogo({ size = 26 }) {
-  return (
-    <img
-      src="https://api.iconify.design/logos:ibm.svg"
-      alt="IBM"
-      width={size}
-      height={size}
-      style={{ objectFit: 'contain', display: 'block' }}
-    />
-  )
-}
-
-function CiscoLogo({ size = 30 }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 40"
-      width={size}
-      height={size * 0.4}
-      aria-label="Cisco"
-    >
-      <g fill="var(--cisco-blue)">
-        <rect x="45" y="0" width="10" height="10" rx="3" />
-        <rect x="30" y="4" width="9" height="8" rx="2.5" />
-        <rect x="61" y="4" width="9" height="8" rx="2.5" />
-        <rect x="16" y="7" width="8" height="6" rx="2" />
-        <rect x="76" y="7" width="8" height="6" rx="2" />
-        <rect x="3" y="10" width="7" height="4" rx="1.5" />
-        <rect x="90" y="10" width="7" height="4" rx="1.5" />
-        <text
-          x="50"
-          y="38"
-          fontFamily="Inter, Arial, sans-serif"
-          fontSize="14"
-          fontWeight="700"
-          textAnchor="middle"
-          letterSpacing="2"
-          fill="var(--cisco-blue)"
-        >
-          CISCO
-        </text>
-      </g>
-    </svg>
-  )
-}
-
-const LOGOS = { IBM: IBMLogo, Cisco: CiscoLogo }
-
 /* ── GitHub heatmap ─────────────────────────────────────────────── */
 const GH_USER = 'dineshkarthik23'
 
@@ -398,7 +349,6 @@ export default function CredentialsSection() {
       {/* Cert cards */}
       <div className="fade-up fade-up-delay-1 grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
         {certificationsData.map((cert) => {
-          const Logo = LOGOS[cert.issuerShort]
           return (
             <article
               key={cert.id}
@@ -441,7 +391,17 @@ export default function CredentialsSection() {
                       flexShrink: 0,
                     }}
                   >
-                    {Logo ? <Logo size={28} /> : <span>{cert.icon}</span>}
+                    {cert.logoUrl ? (
+                      <img
+                        src={cert.logoUrl}
+                        alt={`${cert.issuer} logo`}
+                        width={28}
+                        height={28}
+                        style={{ objectFit: 'contain', display: 'block' }}
+                      />
+                    ) : (
+                      <span>{cert.icon}</span>
+                    )}
                   </div>
                   <div>
                     <div
